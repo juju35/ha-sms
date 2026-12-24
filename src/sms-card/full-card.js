@@ -40,6 +40,7 @@ export class SmsCard extends IllustratedCard {
     this._tab = null;
     this._person = null;
     this._shown = SHOWN;
+    this._clearDraft();
   }
 
   _title() {
@@ -234,9 +235,17 @@ export class SmsCard extends IllustratedCard {
 
   _input(ev) {
     if (ev.target?.dataset?.field !== "text") return;
+    // A message that comes in changes the person shown first: the one written to stays.
+    this._person ??= this._shownPerson;
     const could = !!this._draft.trim();
     this._draft = ev.target.value;
     if (could !== !!this._draft.trim()) this._redraw();
+  }
+
+  _clearDraft() {
+    this._draft = "";
+    const input = this.shadowRoot.querySelector?.('[data-field="text"]');
+    if (input) input.value = "";
   }
 
   async _ask(message) {
@@ -259,9 +268,8 @@ export class SmsCard extends IllustratedCard {
     const text = this._draft.trim();
     if (!text || this._busy || !this._shownPerson) return;
     if (!(await this._ask({ type: "sms/send", contact: this._shownPerson, text }))) return;
-    this._draft = "";
-    const input = this.shadowRoot.querySelector?.('[data-field="text"]');
-    if (input) input.value = "";
+    // Not what was written meanwhile.
+    if (this._draft.trim() === text) this._clearDraft();
     this._redraw();
   }
 
@@ -277,6 +285,8 @@ export class SmsCard extends IllustratedCard {
     if (action === "tab") this._tab = arg;
     else if (action === "person") {
       this._tab = "messages";
+      // What was written was for someone else.
+      if (arg !== this._shownPerson) this._clearDraft();
       this._person = arg;
       this._shown = SHOWN;
     } else if (action === "older") this._shown += STEP;

@@ -162,12 +162,13 @@ class SmsConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         if user_input is not None:
             # The port can only be opened once.
-            if entry.state in (ConfigEntryState.LOADED, ConfigEntryState.SETUP_RETRY):
+            if used := entry.state in (ConfigEntryState.LOADED, ConfigEntryState.SETUP_RETRY):
                 await self.hass.config_entries.async_unload(entry.entry_id)
             _, errors = await self._async_try(user_input)
             if not errors:
                 return self.async_update_reload_and_abort(entry, data=user_input)
-            await self.hass.config_entries.async_setup(entry.entry_id)
+            if used:
+                await self.hass.config_entries.async_setup(entry.entry_id)
         shown = user_input or {CONF_DEVICE: entry.data[CONF_DEVICE]}
         return await self._async_form("reconfigure", shown, errors)
 

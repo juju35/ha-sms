@@ -74,6 +74,22 @@ test("a message is sent to the person shown, and stays written when it does not 
   assert.match(text(render(sad)), /could not send/);
 });
 
+test("what is written stays for the person it was written to", async () => {
+  const el = await card(mc.SmsCard);
+  render(el);
+  const first = el._shownPerson;
+  const other = first === "alex" ? "sam" : "alex";
+  el._input({ target: { dataset: { field: "text" }, value: "Hello" } });
+  // The other one writes meanwhile.
+  mc.store.modems[0].messages.push({ id: "new", way: "in", kind: "text", contact: other, text: "Hi", state: "received", at: new Date(NOW).toISOString() });
+  render(el);
+  assert.equal(el._shownPerson, first);
+  await click(el, "person", first);
+  assert.equal(el._draft, "Hello");
+  await click(el, "person", other);
+  assert.equal(el._draft, "");
+});
+
 test("the commands, the contacts, the number refused, the test", async () => {
   const el = await card(mc.SmsCard);
   await click(el, "tab", "commands");

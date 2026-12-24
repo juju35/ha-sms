@@ -71,9 +71,15 @@ def _shown(hub: SmsHub) -> dict[str, Any]:
 def ws_subscribe(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     """Follow the modems the user may see."""
 
+    last: list[dict[str, Any]] | None = None
+
     @callback
     def send() -> None:
+        nonlocal last
         modems = [_shown(hub) for hub in _hubs(hass, connection)]
+        if modems == last:
+            return
+        last = modems
         connection.send_message(websocket_api.event_message(msg["id"], {"modems": modems}))
 
     connection.subscriptions[msg["id"]] = async_dispatcher_connect(hass, SIGNAL_CHANGED, send)
@@ -107,7 +113,7 @@ async def ws_send(hass: HomeAssistant, connection: websocket_api.ActiveConnectio
     try:
         await hub.async_send(contact, msg["text"])
     except HomeAssistantError as err:
-        connection.send_error(msg["id"], "not_sent", str(err))
+        connection.send_error(msg["id"], "not_sent", hub.told(err))
         return
     connection.send_result(msg["id"])
 
@@ -121,6 +127,6 @@ async def ws_test(hass: HomeAssistant, connection: websocket_api.ActiveConnectio
     try:
         await hub.async_test()
     except HomeAssistantError as err:
-        connection.send_error(msg["id"], "not_sent", str(err))
+        connection.send_error(msg["id"], "not_sent", hub.told(err))
         return
     connection.send_result(msg["id"])

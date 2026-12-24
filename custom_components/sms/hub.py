@@ -36,6 +36,7 @@ from .const import (
     CONF_INTERNET,
     CONF_LIMIT,
     CONF_NUMBER,
+    CONF_PIN_REFUSED,
     CONF_REPLY,
     CONF_USERS,
     CONF_WORD,
@@ -153,7 +154,6 @@ class SmsHub(DataUpdateCoordinator[SmsData]):
         self._answers: dict[str, deque[datetime]] = {}
         # The parts of long messages still to come: (sender, reference) → { part: text }
         self._parts: dict[tuple[str, int], dict[int, str]] = {}
-        self._pin_refused = False
         # reference → the report of a message still being sent
         self._early: dict[int, Report] = {}
         self._texts: dict[str, str] = {}
@@ -206,6 +206,12 @@ class SmsHub(DataUpdateCoordinator[SmsData]):
         self._store.async_delay_save(self._kept, 5)
         self.async_update_listeners()
 
+    def told(self, err: HomeAssistantError) -> str:
+        """An error in the language of Home Assistant: as a text, it is always in English."""
+        return (
+            self._say(err.translation_key, **(err.translation_placeholders or {})) if err.translation_key else str(err)
+        )
+
     def _say(self, key: str, **values: str) -> str:
         """A text of the integration in the language of Home Assistant."""
         text = self._texts.get(f"component.{DOMAIN}.exceptions.{key}.message", key)
@@ -217,9 +223,6 @@ class SmsHub(DataUpdateCoordinator[SmsData]):
 
     async def _async_update_data(self) -> SmsData:
         if self._modem is None or not self._modem.connected:
-            if self._pin_refused:
-                # Asking again would lock the SIM card.
-                raise ConfigEntryError("the SIM card asks for its PIN")
             await self._async_connect()
         assert self._modem is not None
         try:
@@ -236,10 +239,15 @@ class SmsHub(DataUpdateCoordinator[SmsData]):
             await self._modem.async_close()
         self._modem = Modem(self.config_entry.data[CONF_DEVICE], self._received, self._lost)
         issue = f"pin_{self.config_entry.entry_id}"
+        data = self.config_entry.data
+        # A PIN refused once is not given again, not even after a restart: three wrong ones lock the SIM card. Without
+        # it, the modem still opens when the card no longer asks.
+        pin = None if data.get(CONF_PIN_REFUSED) else data.get(CONF_PIN)
         try:
-            await self._modem.async_open(self.config_entry.data.get(CONF_PIN))
+            await self._modem.async_open(pin)
         except ModemPinError as err:
-            self._pin_refused = True
+            if pin:
+                self.hass.config_entries.async_update_entry(self.config_entry, data={**data, CONF_PIN_REFUSED: True})
             ir.async_create_issue(
                 self.hass, DOMAIN, issue, is_fixable=False, severity=ir.IssueSeverity.ERROR, translation_key="pin"
             )
@@ -347,8 +355,15 @@ class SmsHub(DataUpdateCoordinator[SmsData]):
         contacts = [c for c in self.contacts if c.alerts]
         if not contacts:
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="no_contact")
+        errors: list[HomeAssistantError] = []
         for contact in contacts:
-            await self.async_send(contact, self._say("test"), "test")
+            try:
+                await self.async_send(contact, self._say("test"), "test")
+            except HomeAssistantError as err:
+                errors.append(err)
+        # One is enough: a test tells who the alerts do not reach.
+        if errors:
+            raise errors[0]
 
     @callback
     def _record(self, way: str, kind: str, text: str, contact: str | None, state: str, **more: Any) -> dict[str, Any]:
@@ -433,6 +448,9 @@ class SmsHub(DataUpdateCoordinator[SmsData]):
         )
         if not contact.commands or late:
             return
+        if not confirmed and found is None and code.isdigit():
+            # A wrong code: the command has to be asked again, codes cannot be tried one after the other.
+            self._waiting.pop(contact.id, None)
         if confirmed and waiting:
             del self._waiting[contact.id]
             await self._async_run(contact, waiting[2], waiting[3])
