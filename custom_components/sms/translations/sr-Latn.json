@@ -1,0 +1,224 @@
+{
+  "title": "SMS",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Modem",
+        "description": "4G modem ili USB ključ sa SIM karticom, koji prihvata AT komande.",
+        "data": {
+          "device": "Port",
+          "pin": "PIN SIM kartice"
+        },
+        "data_description": {
+          "device": "Izaberite port modema ili ga upišite: {example}, ili {network} za port na mreži. Modem ih često ima više: probajte redom.",
+          "pin": "Samo ako ga SIM kartica traži. Pokušava se jednom."
+        }
+      },
+      "reconfigure": {
+        "title": "Drugi port",
+        "description": "4G modem ili USB ključ sa SIM karticom, koji prihvata AT komande.",
+        "data": {
+          "device": "Port",
+          "pin": "PIN SIM kartice"
+        },
+        "data_description": {
+          "device": "Izaberite port modema ili ga upišite: {example}, ili {network} za port na mreži. Modem ih često ima više: probajte redom.",
+          "pin": "Samo ako ga SIM kartica traži. Pokušava se jednom."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nijedan modem ne odgovara na ovom portu.",
+      "invalid_pin": "PIN ima od 4 do 8 cifara.",
+      "pin_needed": "SIM kartica traži PIN.",
+      "pin_refused": "SIM kartica odbija ovaj PIN. Posle tri greške se zaključava."
+    },
+    "abort": {
+      "already_configured": "Ovaj modem je već podešen.",
+      "reconfigure_successful": "Port je promenjen."
+    }
+  },
+  "config_subentries": {
+    "contact": {
+      "initiate_flow": {
+        "user": "Dodaj kontakt",
+        "reconfigure": "Promeni kontakt"
+      },
+      "entry_type": "Kontakt",
+      "step": {
+        "user": {
+          "title": "Kontakt",
+          "data": {
+            "name": "Ime",
+            "number": "Broj",
+            "alerts": "Dobija upozorenja",
+            "commands": "Može slati komande"
+          },
+          "data_description": {
+            "number": "Sa državom: +381…",
+            "commands": "Kuća sluša ovaj broj."
+          }
+        },
+        "reconfigure": {
+          "title": "Kontakt",
+          "data": {
+            "name": "Ime",
+            "number": "Broj",
+            "alerts": "Dobija upozorenja",
+            "commands": "Može slati komande"
+          },
+          "data_description": {
+            "number": "Sa državom: +381…",
+            "commands": "Kuća sluša ovaj broj."
+          }
+        }
+      },
+      "error": {
+        "invalid_number": "Upišite broj sa državom, npr. +381…",
+        "already_configured": "Ovaj broj je već kontakt."
+      },
+      "abort": {
+        "reconfigure_successful": "Kontakt je promenjen."
+      }
+    },
+    "command": {
+      "initiate_flow": {
+        "user": "Dodaj komandu",
+        "reconfigure": "Promeni komandu"
+      },
+      "entry_type": "Komanda",
+      "step": {
+        "user": {
+          "title": "Komanda",
+          "data": {
+            "name": "Ime",
+            "word": "Reč za slanje",
+            "action": "Šta pokreće",
+            "reply": "Odgovor",
+            "confirm": "Traži potvrdu"
+          },
+          "data_description": {
+            "word": "Jedna ili više reči, bez obzira na velika slova i akcente. Ono što sledi skripta dobija kao argument.",
+            "action": "Skripta, scena ili dugme. Prazno za sam odgovor.",
+            "reply": "Tekst ili šablon; u njemu se mogu koristiti argument i contact. Prazno: samo „gotovo“.",
+            "confirm": "Na broj se šalje kod koji treba vratiti za 5 minuta. Pošiljalac se može lažirati: uključite za sve što otvara ili isključuje alarm."
+          }
+        },
+        "reconfigure": {
+          "title": "Komanda",
+          "data": {
+            "name": "Ime",
+            "word": "Reč za slanje",
+            "action": "Šta pokreće",
+            "reply": "Odgovor",
+            "confirm": "Traži potvrdu"
+          },
+          "data_description": {
+            "word": "Jedna ili više reči, bez obzira na velika slova i akcente. Ono što sledi skripta dobija kao argument.",
+            "action": "Skripta, scena ili dugme. Prazno za sam odgovor.",
+            "reply": "Tekst ili šablon; u njemu se mogu koristiti argument i contact. Prazno: samo „gotovo“.",
+            "confirm": "Na broj se šalje kod koji treba vratiti za 5 minuta. Pošiljalac se može lažirati: uključite za sve što otvara ili isključuje alarm."
+          }
+        }
+      },
+      "error": {
+        "invalid_word": "Reč ima slova i najviše 40 znakova.",
+        "already_configured": "Druga komanda ima ovu reč.",
+        "nothing_to_do": "Dajte joj nešto da pokrene, ili odgovor."
+      },
+      "abort": {
+        "reconfigure_successful": "Komanda je promenjena."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SMS",
+        "data": {
+          "limit": "Poruka mesečno, najviše",
+          "internet": "Senzor interneta",
+          "users": "Prikaži i"
+        },
+        "data_description": {
+          "limit": "Duga poruka se računa kao više njih. Preko toga se ništa ne šalje do sledećeg meseca.",
+          "internet": "Isključen kad nema interneta. Dodaje način obaveštavanja koji govori samo tada.",
+          "users": "Ovi korisnici čitaju i šalju poruke u kartici, pored administratora."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "modem": {
+        "name": "Modem"
+      },
+      "internet_down": {
+        "name": "Nema interneta"
+      }
+    },
+    "notify": {
+      "everyone": {
+        "name": "Upozorenja"
+      },
+      "backup": {
+        "name": "Upozorenja bez interneta"
+      }
+    },
+    "sensor": {
+      "signal": {
+        "name": "Signal"
+      },
+      "network": {
+        "name": "Mreža",
+        "state": {
+          "2g": "2G",
+          "3g": "3G",
+          "4g": "4G",
+          "5g": "5G"
+        }
+      },
+      "sent": {
+        "name": "Poslato ovog meseca"
+      }
+    }
+  },
+  "issues": {
+    "pin": {
+      "title": "SIM kartica traži PIN",
+      "description": "Modem ne može da šalje poruke. Dajte pravi PIN preko Ponovo podesi, na stranici integracije. Ne pokušava se ponovo sam: tri greške zaključavaju karticu."
+    }
+  },
+  "exceptions": {
+    "done": {
+      "message": "{name}: gotovo."
+    },
+    "failed": {
+      "message": "{name}: nije uspelo."
+    },
+    "confirm": {
+      "message": "{name}? Odgovorite {code} za 5 minuta."
+    },
+    "unknown_command": {
+      "message": "Nije razumljivo. Možete poslati: {words}"
+    },
+    "test": {
+      "message": "Test: poruke od kuće stižu."
+    },
+    "empty": {
+      "message": "Poruka je prazna."
+    },
+    "too_long": {
+      "message": "Poruka je predugačka."
+    },
+    "limit_reached": {
+      "message": "Dostignut je limit od {limit} poruka mesečno."
+    },
+    "not_sent": {
+      "message": "Modem nije mogao da pošalje poruku."
+    },
+    "no_contact": {
+      "message": "Nijedan kontakt ne dobija upozorenja."
+    }
+  }
+}

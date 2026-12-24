@@ -1,0 +1,130 @@
+{
+  "title": "SMS",
+  "config": {
+    "step": {
+      "user": {
+        "title": "The modem",
+        "description": "A 4G modem or USB stick with a SIM card, that takes AT commands.",
+        "data": { "device": "Port", "pin": "PIN of the SIM card" },
+        "data_description": {
+          "device": "Pick the port of the modem, or type one: {example}, or {network} for a port on the network. A modem often has several: try them in turn.",
+          "pin": "Only if the SIM card asks for one. It is tried once."
+        }
+      },
+      "reconfigure": {
+        "title": "Another port",
+        "description": "A 4G modem or USB stick with a SIM card, that takes AT commands.",
+        "data": { "device": "Port", "pin": "PIN of the SIM card" },
+        "data_description": {
+          "device": "Pick the port of the modem, or type one: {example}, or {network} for a port on the network. A modem often has several: try them in turn.",
+          "pin": "Only if the SIM card asks for one. It is tried once."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No modem answers on this port.",
+      "invalid_pin": "A PIN has 4 to 8 digits.",
+      "pin_needed": "The SIM card asks for its PIN.",
+      "pin_refused": "The SIM card refuses this PIN. After three wrong ones, it locks."
+    },
+    "abort": {
+      "already_configured": "This modem is already set up.",
+      "reconfigure_successful": "The port was changed."
+    }
+  },
+  "config_subentries": {
+    "contact": {
+      "initiate_flow": { "user": "Add a contact", "reconfigure": "Change the contact" },
+      "entry_type": "Contact",
+      "step": {
+        "user": {
+          "title": "A contact",
+          "data": { "name": "Name", "number": "Number", "alerts": "Gets the alerts", "commands": "May send commands" },
+          "data_description": { "number": "With its country: +33…", "commands": "The home obeys this number." }
+        },
+        "reconfigure": {
+          "title": "A contact",
+          "data": { "name": "Name", "number": "Number", "alerts": "Gets the alerts", "commands": "May send commands" },
+          "data_description": { "number": "With its country: +33…", "commands": "The home obeys this number." }
+        }
+      },
+      "error": {
+        "invalid_number": "Write the number with its country, such as +33…",
+        "already_configured": "This number is already a contact."
+      },
+      "abort": { "reconfigure_successful": "The contact was changed." }
+    },
+    "command": {
+      "initiate_flow": { "user": "Add a command", "reconfigure": "Change the command" },
+      "entry_type": "Command",
+      "step": {
+        "user": {
+          "title": "A command",
+          "data": { "name": "Name", "word": "Word to send", "action": "What it runs", "reply": "Answer", "confirm": "Ask for a confirmation" },
+          "data_description": {
+            "word": "One or several words, capitals and accents aside. What follows them is given to the script as argument.",
+            "action": "A script, a scene or a button. Leave it empty for an answer only.",
+            "reply": "A text or a template; argument and contact can be used in it. Empty: a plain « done ».",
+            "confirm": "A code is sent to the number, to be sent back within 5 minutes. A sender can be forged: turn it on for what opens or disarms."
+          }
+        },
+        "reconfigure": {
+          "title": "A command",
+          "data": { "name": "Name", "word": "Word to send", "action": "What it runs", "reply": "Answer", "confirm": "Ask for a confirmation" },
+          "data_description": {
+            "word": "One or several words, capitals and accents aside. What follows them is given to the script as argument.",
+            "action": "A script, a scene or a button. Leave it empty for an answer only.",
+            "reply": "A text or a template; argument and contact can be used in it. Empty: a plain « done ».",
+            "confirm": "A code is sent to the number, to be sent back within 5 minutes. A sender can be forged: turn it on for what opens or disarms."
+          }
+        }
+      },
+      "error": {
+        "invalid_word": "A word has letters, and 40 signs at most.",
+        "already_configured": "Another command has this word.",
+        "nothing_to_do": "Give it something to run, or an answer."
+      },
+      "abort": { "reconfigure_successful": "The command was changed." }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SMS",
+        "data": { "limit": "Messages a month, at most", "internet": "Internet sensor", "users": "Show also to" },
+        "data_description": {
+          "limit": "A long message counts for several. Beyond, nothing is sent until next month.",
+          "internet": "Off while the Internet is down. It adds a way to notify that only speaks then.",
+          "users": "These users read and send the messages in the card, besides the administrators."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": { "modem": { "name": "Modem" }, "internet_down": { "name": "Internet down" } },
+    "notify": { "everyone": { "name": "Alerts" }, "backup": { "name": "Alerts without Internet" } },
+    "sensor": {
+      "signal": { "name": "Signal" },
+      "network": { "name": "Network", "state": { "2g": "2G", "3g": "3G", "4g": "4G", "5g": "5G" } },
+      "sent": { "name": "Sent this month" }
+    }
+  },
+  "issues": {
+    "pin": {
+      "title": "The SIM card asks for its PIN",
+      "description": "The modem cannot send messages. Give the right PIN with Reconfigure, on the page of the integration. It is not tried again by itself: three wrong ones lock the card."
+    }
+  },
+  "exceptions": {
+    "done": { "message": "{name}: done." },
+    "failed": { "message": "{name}: it did not work." },
+    "confirm": { "message": "{name}? Reply {code} within 5 minutes." },
+    "unknown_command": { "message": "Not understood. You can send: {words}" },
+    "test": { "message": "Test: messages from home arrive." },
+    "empty": { "message": "The message is empty." },
+    "too_long": { "message": "The message is too long." },
+    "limit_reached": { "message": "The limit of {limit} messages a month is reached." },
+    "not_sent": { "message": "The modem could not send the message." },
+    "no_contact": { "message": "No contact gets the alerts." }
+  }
+}

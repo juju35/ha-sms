@@ -1,0 +1,224 @@
+{
+  "title": "SMS",
+  "config": {
+    "step": {
+      "user": {
+        "title": "O modem",
+        "description": "Um modem 4G ou uma pen USB com cartão SIM, que aceite comandos AT.",
+        "data": {
+          "device": "Porta",
+          "pin": "PIN do cartão SIM"
+        },
+        "data_description": {
+          "device": "Escolha a porta do modem ou escreva-a: {example}, ou {network} para uma porta na rede. Um modem tem muitas vezes várias: experimente uma a uma.",
+          "pin": "Só se o cartão SIM pedir um. É tentado uma vez."
+        }
+      },
+      "reconfigure": {
+        "title": "Outra porta",
+        "description": "Um modem 4G ou uma pen USB com cartão SIM, que aceite comandos AT.",
+        "data": {
+          "device": "Porta",
+          "pin": "PIN do cartão SIM"
+        },
+        "data_description": {
+          "device": "Escolha a porta do modem ou escreva-a: {example}, ou {network} para uma porta na rede. Um modem tem muitas vezes várias: experimente uma a uma.",
+          "pin": "Só se o cartão SIM pedir um. É tentado uma vez."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nenhum modem responde nesta porta.",
+      "invalid_pin": "Um PIN tem de 4 a 8 algarismos.",
+      "pin_needed": "O cartão SIM pede o seu PIN.",
+      "pin_refused": "O cartão SIM recusa este PIN. Após três erros, bloqueia."
+    },
+    "abort": {
+      "already_configured": "Este modem já está configurado.",
+      "reconfigure_successful": "A porta foi mudada."
+    }
+  },
+  "config_subentries": {
+    "contact": {
+      "initiate_flow": {
+        "user": "Adicionar um contacto",
+        "reconfigure": "Mudar o contacto"
+      },
+      "entry_type": "Contacto",
+      "step": {
+        "user": {
+          "title": "Um contacto",
+          "data": {
+            "name": "Nome",
+            "number": "Número",
+            "alerts": "Recebe os alertas",
+            "commands": "Pode enviar comandos"
+          },
+          "data_description": {
+            "number": "Com o país: +351…",
+            "commands": "A casa obedece a este número."
+          }
+        },
+        "reconfigure": {
+          "title": "Um contacto",
+          "data": {
+            "name": "Nome",
+            "number": "Número",
+            "alerts": "Recebe os alertas",
+            "commands": "Pode enviar comandos"
+          },
+          "data_description": {
+            "number": "Com o país: +351…",
+            "commands": "A casa obedece a este número."
+          }
+        }
+      },
+      "error": {
+        "invalid_number": "Escreva o número com o país, como +351…",
+        "already_configured": "Este número já é um contacto."
+      },
+      "abort": {
+        "reconfigure_successful": "O contacto foi mudado."
+      }
+    },
+    "command": {
+      "initiate_flow": {
+        "user": "Adicionar um comando",
+        "reconfigure": "Mudar o comando"
+      },
+      "entry_type": "Comando",
+      "step": {
+        "user": {
+          "title": "Um comando",
+          "data": {
+            "name": "Nome",
+            "word": "Palavra a enviar",
+            "action": "O que executa",
+            "reply": "Resposta",
+            "confirm": "Pedir confirmação"
+          },
+          "data_description": {
+            "word": "Uma ou várias palavras, sem contar maiúsculas nem acentos. O que se segue é dado ao script em argument.",
+            "action": "Um script, uma cena ou um botão. Deixe vazio para uma simples resposta.",
+            "reply": "Um texto ou um modelo; argument e contact podem ser usados. Vazio: um simples «feito».",
+            "confirm": "É enviado um código ao número, a devolver em 5 minutos. Um remetente pode ser falsificado: ative para o que abre ou desarma."
+          }
+        },
+        "reconfigure": {
+          "title": "Um comando",
+          "data": {
+            "name": "Nome",
+            "word": "Palavra a enviar",
+            "action": "O que executa",
+            "reply": "Resposta",
+            "confirm": "Pedir confirmação"
+          },
+          "data_description": {
+            "word": "Uma ou várias palavras, sem contar maiúsculas nem acentos. O que se segue é dado ao script em argument.",
+            "action": "Um script, uma cena ou um botão. Deixe vazio para uma simples resposta.",
+            "reply": "Um texto ou um modelo; argument e contact podem ser usados. Vazio: um simples «feito».",
+            "confirm": "É enviado um código ao número, a devolver em 5 minutos. Um remetente pode ser falsificado: ative para o que abre ou desarma."
+          }
+        }
+      },
+      "error": {
+        "invalid_word": "Uma palavra tem letras e 40 sinais no máximo.",
+        "already_configured": "Outro comando tem esta palavra.",
+        "nothing_to_do": "Dê-lhe algo para executar, ou uma resposta."
+      },
+      "abort": {
+        "reconfigure_successful": "O comando foi mudado."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SMS",
+        "data": {
+          "limit": "Mensagens por mês, no máximo",
+          "internet": "Sensor de Internet",
+          "users": "Mostrar também a"
+        },
+        "data_description": {
+          "limit": "Uma mensagem longa conta por várias. Além disso, nada é enviado até ao mês seguinte.",
+          "internet": "Desligado quando a Internet falha. Acrescenta uma forma de notificar que só fala nessa altura.",
+          "users": "Estes utilizadores leem e enviam as mensagens no cartão, além dos administradores."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "modem": {
+        "name": "Modem"
+      },
+      "internet_down": {
+        "name": "Internet em baixo"
+      }
+    },
+    "notify": {
+      "everyone": {
+        "name": "Alertas"
+      },
+      "backup": {
+        "name": "Alertas sem Internet"
+      }
+    },
+    "sensor": {
+      "signal": {
+        "name": "Sinal"
+      },
+      "network": {
+        "name": "Rede",
+        "state": {
+          "2g": "2G",
+          "3g": "3G",
+          "4g": "4G",
+          "5g": "5G"
+        }
+      },
+      "sent": {
+        "name": "Enviadas este mês"
+      }
+    }
+  },
+  "issues": {
+    "pin": {
+      "title": "O cartão SIM pede o seu PIN",
+      "description": "O modem não pode enviar mensagens. Dê o PIN certo com Reconfigurar, na página da integração. Não é tentado de novo sozinho: três erros bloqueiam o cartão."
+    }
+  },
+  "exceptions": {
+    "done": {
+      "message": "{name}: feito."
+    },
+    "failed": {
+      "message": "{name}: não funcionou."
+    },
+    "confirm": {
+      "message": "{name}? Responda {code} em 5 minutos."
+    },
+    "unknown_command": {
+      "message": "Não percebido. Pode enviar: {words}"
+    },
+    "test": {
+      "message": "Teste: as mensagens de casa chegam."
+    },
+    "empty": {
+      "message": "A mensagem está vazia."
+    },
+    "too_long": {
+      "message": "A mensagem é demasiado longa."
+    },
+    "limit_reached": {
+      "message": "O limite de {limit} mensagens por mês foi atingido."
+    },
+    "not_sent": {
+      "message": "O modem não conseguiu enviar a mensagem."
+    },
+    "no_contact": {
+      "message": "Nenhum contacto recebe os alertas."
+    }
+  }
+}

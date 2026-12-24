@@ -1,0 +1,224 @@
+{
+  "title": "SMS",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Modem",
+        "description": "4G modem nebo USB klíč se SIM kartou, který přijímá AT příkazy.",
+        "data": {
+          "device": "Port",
+          "pin": "PIN karty SIM"
+        },
+        "data_description": {
+          "device": "Vyberte port modemu nebo ho napište: {example}, případně {network} pro port v síti. Modem jich má často víc: zkoušejte je postupně.",
+          "pin": "Jen pokud ho SIM karta žádá. Zkouší se jednou."
+        }
+      },
+      "reconfigure": {
+        "title": "Jiný port",
+        "description": "4G modem nebo USB klíč se SIM kartou, který přijímá AT příkazy.",
+        "data": {
+          "device": "Port",
+          "pin": "PIN karty SIM"
+        },
+        "data_description": {
+          "device": "Vyberte port modemu nebo ho napište: {example}, případně {network} pro port v síti. Modem jich má často víc: zkoušejte je postupně.",
+          "pin": "Jen pokud ho SIM karta žádá. Zkouší se jednou."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Na tomto portu neodpovídá žádný modem.",
+      "invalid_pin": "PIN má 4 až 8 číslic.",
+      "pin_needed": "SIM karta žádá svůj PIN.",
+      "pin_refused": "SIM karta tento PIN odmítá. Po třech chybách se zablokuje."
+    },
+    "abort": {
+      "already_configured": "Tento modem je už nastavený.",
+      "reconfigure_successful": "Port byl změněn."
+    }
+  },
+  "config_subentries": {
+    "contact": {
+      "initiate_flow": {
+        "user": "Přidat kontakt",
+        "reconfigure": "Změnit kontakt"
+      },
+      "entry_type": "Kontakt",
+      "step": {
+        "user": {
+          "title": "Kontakt",
+          "data": {
+            "name": "Jméno",
+            "number": "Číslo",
+            "alerts": "Dostává upozornění",
+            "commands": "Může posílat příkazy"
+          },
+          "data_description": {
+            "number": "Se zemí: +420…",
+            "commands": "Dům poslouchá toto číslo."
+          }
+        },
+        "reconfigure": {
+          "title": "Kontakt",
+          "data": {
+            "name": "Jméno",
+            "number": "Číslo",
+            "alerts": "Dostává upozornění",
+            "commands": "Může posílat příkazy"
+          },
+          "data_description": {
+            "number": "Se zemí: +420…",
+            "commands": "Dům poslouchá toto číslo."
+          }
+        }
+      },
+      "error": {
+        "invalid_number": "Napište číslo se zemí, například +420…",
+        "already_configured": "Toto číslo už je kontakt."
+      },
+      "abort": {
+        "reconfigure_successful": "Kontakt byl změněn."
+      }
+    },
+    "command": {
+      "initiate_flow": {
+        "user": "Přidat příkaz",
+        "reconfigure": "Změnit příkaz"
+      },
+      "entry_type": "Příkaz",
+      "step": {
+        "user": {
+          "title": "Příkaz",
+          "data": {
+            "name": "Jméno",
+            "word": "Slovo k odeslání",
+            "action": "Co spustí",
+            "reply": "Odpověď",
+            "confirm": "Žádat potvrzení"
+          },
+          "data_description": {
+            "word": "Jedno či více slov, bez ohledu na velká písmena a diakritiku. Co následuje, dostane skript jako argument.",
+            "action": "Skript, scéna nebo tlačítko. Prázdné: jen odpověď.",
+            "reply": "Text nebo šablona; lze použít argument a contact. Prázdné: prosté „hotovo“.",
+            "confirm": "Na číslo se pošle kód, je třeba ho vrátit do 5 minut. Odesílatele lze zfalšovat: zapněte pro vše, co otevírá nebo odjišťuje."
+          }
+        },
+        "reconfigure": {
+          "title": "Příkaz",
+          "data": {
+            "name": "Jméno",
+            "word": "Slovo k odeslání",
+            "action": "Co spustí",
+            "reply": "Odpověď",
+            "confirm": "Žádat potvrzení"
+          },
+          "data_description": {
+            "word": "Jedno či více slov, bez ohledu na velká písmena a diakritiku. Co následuje, dostane skript jako argument.",
+            "action": "Skript, scéna nebo tlačítko. Prázdné: jen odpověď.",
+            "reply": "Text nebo šablona; lze použít argument a contact. Prázdné: prosté „hotovo“.",
+            "confirm": "Na číslo se pošle kód, je třeba ho vrátit do 5 minut. Odesílatele lze zfalšovat: zapněte pro vše, co otevírá nebo odjišťuje."
+          }
+        }
+      },
+      "error": {
+        "invalid_word": "Slovo má písmena a nejvýš 40 znaků.",
+        "already_configured": "Jiný příkaz má toto slovo.",
+        "nothing_to_do": "Dejte mu něco spustit, nebo odpověď."
+      },
+      "abort": {
+        "reconfigure_successful": "Příkaz byl změněn."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SMS",
+        "data": {
+          "limit": "Zpráv za měsíc, nejvýš",
+          "internet": "Senzor internetu",
+          "users": "Zobrazit také"
+        },
+        "data_description": {
+          "limit": "Dlouhá zpráva se počítá za víc. Nad to se do dalšího měsíce nic neposílá.",
+          "internet": "Vypnutý, když nejde internet. Přidá způsob upozornění, který mluví jen tehdy.",
+          "users": "Tito uživatelé čtou a posílají zprávy v kartě kromě správců."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "modem": {
+        "name": "Modem"
+      },
+      "internet_down": {
+        "name": "Internet nejde"
+      }
+    },
+    "notify": {
+      "everyone": {
+        "name": "Upozornění"
+      },
+      "backup": {
+        "name": "Upozornění bez internetu"
+      }
+    },
+    "sensor": {
+      "signal": {
+        "name": "Signál"
+      },
+      "network": {
+        "name": "Síť",
+        "state": {
+          "2g": "2G",
+          "3g": "3G",
+          "4g": "4G",
+          "5g": "5G"
+        }
+      },
+      "sent": {
+        "name": "Odeslané tento měsíc"
+      }
+    }
+  },
+  "issues": {
+    "pin": {
+      "title": "SIM karta žádá svůj PIN",
+      "description": "Modem nemůže posílat zprávy. Zadejte správný PIN přes Překonfigurovat na stránce integrace. Sám se znovu nezkouší: tři chyby kartu zablokují."
+    }
+  },
+  "exceptions": {
+    "done": {
+      "message": "{name}: hotovo."
+    },
+    "failed": {
+      "message": "{name}: nepovedlo se."
+    },
+    "confirm": {
+      "message": "{name}? Odpovězte {code} do 5 minut."
+    },
+    "unknown_command": {
+      "message": "Nerozumím. Můžete poslat: {words}"
+    },
+    "test": {
+      "message": "Test: zprávy z domova přicházejí."
+    },
+    "empty": {
+      "message": "Zpráva je prázdná."
+    },
+    "too_long": {
+      "message": "Zpráva je příliš dlouhá."
+    },
+    "limit_reached": {
+      "message": "Dosažen limit {limit} zpráv za měsíc."
+    },
+    "not_sent": {
+      "message": "Modem nemohl zprávu odeslat."
+    },
+    "no_contact": {
+      "message": "Žádný kontakt nedostává upozornění."
+    }
+  }
+}

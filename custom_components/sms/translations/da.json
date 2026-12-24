@@ -1,0 +1,224 @@
+{
+  "title": "SMS",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Modemmet",
+        "description": "Et 4G-modem eller en USB-nøgle med SIM-kort, der tager AT-kommandoer.",
+        "data": {
+          "device": "Port",
+          "pin": "SIM-kortets PIN"
+        },
+        "data_description": {
+          "device": "Vælg modemmets port, eller skriv en: {example}, eller {network} for en port på netværket. Et modem har ofte flere: prøv dem efter tur.",
+          "pin": "Kun hvis SIM-kortet beder om en. Den prøves én gang."
+        }
+      },
+      "reconfigure": {
+        "title": "En anden port",
+        "description": "Et 4G-modem eller en USB-nøgle med SIM-kort, der tager AT-kommandoer.",
+        "data": {
+          "device": "Port",
+          "pin": "SIM-kortets PIN"
+        },
+        "data_description": {
+          "device": "Vælg modemmets port, eller skriv en: {example}, eller {network} for en port på netværket. Et modem har ofte flere: prøv dem efter tur.",
+          "pin": "Kun hvis SIM-kortet beder om en. Den prøves én gang."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Intet modem svarer på denne port.",
+      "invalid_pin": "En PIN har 4 til 8 cifre.",
+      "pin_needed": "SIM-kortet beder om sin PIN.",
+      "pin_refused": "SIM-kortet afviser denne PIN. Efter tre fejl låser det."
+    },
+    "abort": {
+      "already_configured": "Dette modem er allerede sat op.",
+      "reconfigure_successful": "Porten er skiftet."
+    }
+  },
+  "config_subentries": {
+    "contact": {
+      "initiate_flow": {
+        "user": "Tilføj en kontakt",
+        "reconfigure": "Ret kontakten"
+      },
+      "entry_type": "Kontakt",
+      "step": {
+        "user": {
+          "title": "En kontakt",
+          "data": {
+            "name": "Navn",
+            "number": "Nummer",
+            "alerts": "Får advarslerne",
+            "commands": "Må sende kommandoer"
+          },
+          "data_description": {
+            "number": "Med land: +45…",
+            "commands": "Huset adlyder dette nummer."
+          }
+        },
+        "reconfigure": {
+          "title": "En kontakt",
+          "data": {
+            "name": "Navn",
+            "number": "Nummer",
+            "alerts": "Får advarslerne",
+            "commands": "Må sende kommandoer"
+          },
+          "data_description": {
+            "number": "Med land: +45…",
+            "commands": "Huset adlyder dette nummer."
+          }
+        }
+      },
+      "error": {
+        "invalid_number": "Skriv nummeret med land, såsom +45…",
+        "already_configured": "Dette nummer er allerede en kontakt."
+      },
+      "abort": {
+        "reconfigure_successful": "Kontakten er rettet."
+      }
+    },
+    "command": {
+      "initiate_flow": {
+        "user": "Tilføj en kommando",
+        "reconfigure": "Ret kommandoen"
+      },
+      "entry_type": "Kommando",
+      "step": {
+        "user": {
+          "title": "En kommando",
+          "data": {
+            "name": "Navn",
+            "word": "Ord at sende",
+            "action": "Hvad den starter",
+            "reply": "Svar",
+            "confirm": "Bed om bekræftelse"
+          },
+          "data_description": {
+            "word": "Et eller flere ord, uanset store bogstaver og accenter. Det, der følger, gives til scriptet som argument.",
+            "action": "Et script, en scene eller en knap. Tomt for kun et svar.",
+            "reply": "En tekst eller skabelon; argument og contact kan bruges. Tomt: et enkelt »færdig«.",
+            "confirm": "En kode sendes til nummeret og skal sendes tilbage inden 5 minutter. En afsender kan forfalskes: slå det til for det, der åbner eller slår alarmen fra."
+          }
+        },
+        "reconfigure": {
+          "title": "En kommando",
+          "data": {
+            "name": "Navn",
+            "word": "Ord at sende",
+            "action": "Hvad den starter",
+            "reply": "Svar",
+            "confirm": "Bed om bekræftelse"
+          },
+          "data_description": {
+            "word": "Et eller flere ord, uanset store bogstaver og accenter. Det, der følger, gives til scriptet som argument.",
+            "action": "Et script, en scene eller en knap. Tomt for kun et svar.",
+            "reply": "En tekst eller skabelon; argument og contact kan bruges. Tomt: et enkelt »færdig«.",
+            "confirm": "En kode sendes til nummeret og skal sendes tilbage inden 5 minutter. En afsender kan forfalskes: slå det til for det, der åbner eller slår alarmen fra."
+          }
+        }
+      },
+      "error": {
+        "invalid_word": "Et ord har bogstaver og højst 40 tegn.",
+        "already_configured": "En anden kommando har dette ord.",
+        "nothing_to_do": "Giv den noget at starte, eller et svar."
+      },
+      "abort": {
+        "reconfigure_successful": "Kommandoen er rettet."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SMS",
+        "data": {
+          "limit": "Beskeder om måneden, højst",
+          "internet": "Internetsensor",
+          "users": "Vis også til"
+        },
+        "data_description": {
+          "limit": "En lang besked tæller for flere. Derudover sendes intet før næste måned.",
+          "internet": "Slukket, når internettet er nede. Den tilføjer en måde at give besked på, der kun taler da.",
+          "users": "Disse brugere læser og sender beskederne i kortet ud over administratorerne."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "modem": {
+        "name": "Modem"
+      },
+      "internet_down": {
+        "name": "Internet nede"
+      }
+    },
+    "notify": {
+      "everyone": {
+        "name": "Advarsler"
+      },
+      "backup": {
+        "name": "Advarsler uden internet"
+      }
+    },
+    "sensor": {
+      "signal": {
+        "name": "Signal"
+      },
+      "network": {
+        "name": "Netværk",
+        "state": {
+          "2g": "2G",
+          "3g": "3G",
+          "4g": "4G",
+          "5g": "5G"
+        }
+      },
+      "sent": {
+        "name": "Sendt denne måned"
+      }
+    }
+  },
+  "issues": {
+    "pin": {
+      "title": "SIM-kortet beder om sin PIN",
+      "description": "Modemmet kan ikke sende beskeder. Giv den rigtige PIN med Omkonfigurer på integrationens side. Den prøves ikke igen af sig selv: tre fejl låser kortet."
+    }
+  },
+  "exceptions": {
+    "done": {
+      "message": "{name}: færdig."
+    },
+    "failed": {
+      "message": "{name}: det virkede ikke."
+    },
+    "confirm": {
+      "message": "{name}? Svar {code} inden 5 minutter."
+    },
+    "unknown_command": {
+      "message": "Ikke forstået. Du kan sende: {words}"
+    },
+    "test": {
+      "message": "Test: beskeder hjemmefra kommer frem."
+    },
+    "empty": {
+      "message": "Beskeden er tom."
+    },
+    "too_long": {
+      "message": "Beskeden er for lang."
+    },
+    "limit_reached": {
+      "message": "Grænsen på {limit} beskeder om måneden er nået."
+    },
+    "not_sent": {
+      "message": "Modemmet kunne ikke sende beskeden."
+    },
+    "no_contact": {
+      "message": "Ingen kontakt får advarslerne."
+    }
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "title": "SMS",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Modems",
+        "description": "4G modems vai USB zibatmiņa ar SIM karti, kas pieņem AT komandas.",
+        "data": {
+          "device": "Ports",
+          "pin": "SIM kartes PIN"
+        },
+        "data_description": {
+          "device": "Izvēlieties modema portu vai ierakstiet to: {example}, vai {network} portam tīklā. Modemam bieži ir vairāki: izmēģiniet pēc kārtas.",
+          "pin": "Tikai tad, ja SIM karte to prasa. Mēģina vienreiz."
+        }
+      },
+      "reconfigure": {
+        "title": "Cits ports",
+        "description": "4G modems vai USB zibatmiņa ar SIM karti, kas pieņem AT komandas.",
+        "data": {
+          "device": "Ports",
+          "pin": "SIM kartes PIN"
+        },
+        "data_description": {
+          "device": "Izvēlieties modema portu vai ierakstiet to: {example}, vai {network} portam tīklā. Modemam bieži ir vairāki: izmēģiniet pēc kārtas.",
+          "pin": "Tikai tad, ja SIM karte to prasa. Mēģina vienreiz."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Šajā portā neatbild neviens modems.",
+      "invalid_pin": "PIN ir 4 līdz 8 cipari.",
+      "pin_needed": "SIM karte prasa savu PIN.",
+      "pin_refused": "SIM karte noraida šo PIN. Pēc trim kļūdām tā bloķējas."
+    },
+    "abort": {
+      "already_configured": "Šis modems jau ir iestatīts.",
+      "reconfigure_successful": "Ports ir mainīts."
+    }
+  },
+  "config_subentries": {
+    "contact": {
+      "initiate_flow": {
+        "user": "Pievienot kontaktu",
+        "reconfigure": "Mainīt kontaktu"
+      },
+      "entry_type": "Kontakts",
+      "step": {
+        "user": {
+          "title": "Kontakts",
+          "data": {
+            "name": "Vārds",
+            "number": "Numurs",
+            "alerts": "Saņem brīdinājumus",
+            "commands": "Drīkst sūtīt komandas"
+          },
+          "data_description": {
+            "number": "Ar valsti: +371…",
+            "commands": "Māja klausa šim numuram."
+          }
+        },
+        "reconfigure": {
+          "title": "Kontakts",
+          "data": {
+            "name": "Vārds",
+            "number": "Numurs",
+            "alerts": "Saņem brīdinājumus",
+            "commands": "Drīkst sūtīt komandas"
+          },
+          "data_description": {
+            "number": "Ar valsti: +371…",
+            "commands": "Māja klausa šim numuram."
+          }
+        }
+      },
+      "error": {
+        "invalid_number": "Ierakstiet numuru ar valsti, piemēram, +371…",
+        "already_configured": "Šis numurs jau ir kontakts."
+      },
+      "abort": {
+        "reconfigure_successful": "Kontakts ir mainīts."
+      }
+    },
+    "command": {
+      "initiate_flow": {
+        "user": "Pievienot komandu",
+        "reconfigure": "Mainīt komandu"
+      },
+      "entry_type": "Komanda",
+      "step": {
+        "user": {
+          "title": "Komanda",
+          "data": {
+            "name": "Vārds",
+            "word": "Sūtāmais vārds",
+            "action": "Ko tā palaiž",
+            "reply": "Atbilde",
+            "confirm": "Prasīt apstiprinājumu"
+          },
+          "data_description": {
+            "word": "Viens vai vairāki vārdi, neatkarīgi no lielajiem burtiem un garumzīmēm. To, kas seko, skripts saņem kā argument.",
+            "action": "Skripts, aina vai poga. Tukšs: tikai atbilde.",
+            "reply": "Teksts vai veidne; var lietot argument un contact. Tukšs: vienkāršs „gatavs”.",
+            "confirm": "Uz numuru tiek nosūtīts kods, kas jāatsūta 5 minūtēs. Sūtītāju var viltot: ieslēdziet visam, kas atver vai atslēdz signalizāciju."
+          }
+        },
+        "reconfigure": {
+          "title": "Komanda",
+          "data": {
+            "name": "Vārds",
+            "word": "Sūtāmais vārds",
+            "action": "Ko tā palaiž",
+            "reply": "Atbilde",
+            "confirm": "Prasīt apstiprinājumu"
+          },
+          "data_description": {
+            "word": "Viens vai vairāki vārdi, neatkarīgi no lielajiem burtiem un garumzīmēm. To, kas seko, skripts saņem kā argument.",
+            "action": "Skripts, aina vai poga. Tukšs: tikai atbilde.",
+            "reply": "Teksts vai veidne; var lietot argument un contact. Tukšs: vienkāršs „gatavs”.",
+            "confirm": "Uz numuru tiek nosūtīts kods, kas jāatsūta 5 minūtēs. Sūtītāju var viltot: ieslēdziet visam, kas atver vai atslēdz signalizāciju."
+          }
+        }
+      },
+      "error": {
+        "invalid_word": "Vārdā ir burti un ne vairāk kā 40 zīmes.",
+        "already_configured": "Citai komandai ir šis vārds.",
+        "nothing_to_do": "Norādiet, ko palaist, vai atbildi."
+      },
+      "abort": {
+        "reconfigure_successful": "Komanda ir mainīta."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SMS",
+        "data": {
+          "limit": "Ziņas mēnesī, ne vairāk",
+          "internet": "Interneta sensors",
+          "users": "Rādīt arī"
+        },
+        "data_description": {
+          "limit": "Gara ziņa skaitās kā vairākas. Virs tā līdz nākamajam mēnesim nekas netiek sūtīts.",
+          "internet": "Izslēgts, kad nav interneta. Pievieno paziņošanas veidu, kas runā tikai tad.",
+          "users": "Šie lietotāji lasa un sūta ziņas kartītē papildus administratoriem."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "modem": {
+        "name": "Modems"
+      },
+      "internet_down": {
+        "name": "Nav interneta"
+      }
+    },
+    "notify": {
+      "everyone": {
+        "name": "Brīdinājumi"
+      },
+      "backup": {
+        "name": "Brīdinājumi bez interneta"
+      }
+    },
+    "sensor": {
+      "signal": {
+        "name": "Signāls"
+      },
+      "network": {
+        "name": "Tīkls",
+        "state": {
+          "2g": "2G",
+          "3g": "3G",
+          "4g": "4G",
+          "5g": "5G"
+        }
+      },
+      "sent": {
+        "name": "Nosūtīts šomēnes"
+      }
+    }
+  },
+  "issues": {
+    "pin": {
+      "title": "SIM karte prasa savu PIN",
+      "description": "Modems nevar sūtīt ziņas. Norādiet pareizo PIN ar Pārkonfigurēt integrācijas lapā. Pats tas netiek mēģināts vēlreiz: trīs kļūdas bloķē karti."
+    }
+  },
+  "exceptions": {
+    "done": {
+      "message": "{name}: gatavs."
+    },
+    "failed": {
+      "message": "{name}: neizdevās."
+    },
+    "confirm": {
+      "message": "{name}? Atbildiet {code} 5 minūšu laikā."
+    },
+    "unknown_command": {
+      "message": "Nav saprasts. Varat sūtīt: {words}"
+    },
+    "test": {
+      "message": "Tests: ziņas no mājām pienāk."
+    },
+    "empty": {
+      "message": "Ziņa ir tukša."
+    },
+    "too_long": {
+      "message": "Ziņa ir pārāk gara."
+    },
+    "limit_reached": {
+      "message": "Sasniegts {limit} ziņu limits mēnesī."
+    },
+    "not_sent": {
+      "message": "Modems nevarēja nosūtīt ziņu."
+    },
+    "no_contact": {
+      "message": "Neviens kontakts nesaņem brīdinājumus."
+    }
+  }
+}

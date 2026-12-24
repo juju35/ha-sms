@@ -1,0 +1,14 @@
+{
+  "domain": "sms",
+  "name": "SMS",
+  "after_dependencies": ["lovelace"],
+  "codeowners": ["@juju35"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "websocket_api"],
+  "documentation": "https://github.com/juju35/ha-sms",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/juju35/ha-sms/issues",
+  "requirements": ["serialx>=1.11.0"],
+  "version": "1.0.0"
+}

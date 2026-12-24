@@ -1,0 +1,153 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  # Called by Release, so that a version is published only once these checks pass.
+  workflow_call:
+
+permissions:
+  contents: read
+
+# github.workflow is "Release" when called from Release: the group then stays distinct from this
+# workflow's own push run on main, so neither cancels the other. The event too: the checks the screenshot commit
+# dispatches on a pull request's branch have their own group, so a dispatched run stuck on GitHub's side (queued
+# with no job, impossible to cancel) cannot hold the pull request's own runs, nor theirs.
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  version:
+    name: Version consistency
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The checks the release makes, before merging: a version bumped in one file only fails the release on main.
+      - name: Same version everywhere, and in the changelog
+        run: |
+          VERSION="$(jq -r .version custom_components/sms/manifest.json)"
+          grep -q "VERSION: Final = \"$VERSION\"" custom_components/sms/const.py || { echo "::error file=custom_components/sms/const.py::version $VERSION not found in const.py"; exit 1; }
+          grep -rq "SMS_CARD_VERSION = '$VERSION'" src/sms-card || { echo "::error file=src/sms-card/core.js::version $VERSION not found in src/sms-card"; exit 1; }
+          grep -q "^## $VERSION " CHANGELOG.md || { echo "::error file=CHANGELOG.md::no '## $VERSION' entry in CHANGELOG.md"; exit 1; }
+          echo "Version $VERSION everywhere"
+
+  hassfest:
+    name: Hassfest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Hassfest validation
+        uses: home-assistant/actions/hassfest@9e9565e68f5a70d874202871f4c4064d23814235 # master
+
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The frontend files are assembled from src/ (scripts/build-frontend.mjs); they are not committed.
+      - name: Build the frontend
+        uses: ./.github/actions/build-frontend
+
+      # Latest Home Assistant: releases since 2026.3 need Python 3.14 (3.13 would resolve to 2026.2).
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+
+      # Use the resolved Core release's constraints for transitive dependencies such as habluetooth.
+      - name: Install dependencies
+        run: |
+          python -m pip install --dry-run --quiet --report "$RUNNER_TEMP/resolve.json" -r requirements_test.txt
+          HA=$(python - "$RUNNER_TEMP/resolve.json" <<'PY'
+          import json, sys
+          with open(sys.argv[1]) as report:
+              packages = json.load(report)["install"]
+          print(next(p["metadata"]["version"] for p in packages if p["metadata"]["name"].lower() == "homeassistant"))
+          PY
+          )
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/home-assistant/core/$HA/homeassistant/package_constraints.txt" -o "$RUNNER_TEMP/ha-constraints.txt"
+          python -m pip install -r requirements_test.txt "homeassistant==$HA" -c "$RUNNER_TEMP/ha-constraints.txt"
+
+      - name: Home Assistant version
+        run: python -c 'from homeassistant.const import __version__; print(f"::notice::Home Assistant {__version__}")'
+
+      - name: Run tests
+        run: pytest
+        env:
+          DEPRECATIONS_LOG: ${{ runner.temp }}/deprecations.log
+
+      - name: Annotate deprecated calls
+        if: failure()
+        run: |
+          if [ -f "$RUNNER_TEMP/deprecations.log" ]; then
+            sort -u "$RUNNER_TEMP/deprecations.log" | head -n 20 | while IFS= read -r line; do echo "::error::$line"; done
+          fi
+
+  pytest-min-ha:
+    name: Tests (minimum Home Assistant, 2025.8.0)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The frontend files are assembled from src/ (scripts/build-frontend.mjs); they are not committed.
+      - name: Build the frontend
+        uses: ./.github/actions/build-frontend
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      # 0.13.232 pins homeassistant==2025.8.0, the minimum in hacs.json. Its cleanup check predates
+      # the shutdown thread of pycares 4.9+, which it would report as a leaked thread.
+      - name: Install dependencies
+        run: pip install pytest-homeassistant-custom-component==0.13.269 "pycares<5" "serialx>=1.11.0"
+
+      - name: Run tests
+        run: pytest
+
+  card-tests:
+    name: Card tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The frontend files are assembled from src/ (scripts/build-frontend.mjs); they are not committed.
+      - name: Build the frontend
+        uses: ./.github/actions/build-frontend
+
+      - name: Install Chromium for the layout tests
+        run: npx playwright install chromium
+
+      - name: Run card tests
+        run: node --test test/*.test.mjs
+
+  translation-split:
+    name: Translation split
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The frontend files are assembled from src/ (scripts/build-frontend.mjs); they are not committed.
+      - name: Build the frontend
+        uses: ./.github/actions/build-frontend
+
+      # Splits a copy of the frontend as the release does, and rebuilds every table to check it.
+      - name: Check the translation split
+        run: |
+          node scripts/split-frontend.mjs --check
