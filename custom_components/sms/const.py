@@ -6,7 +6,7 @@ from datetime import timedelta
 from typing import Final
 
 DOMAIN: Final = "sms"
-VERSION: Final = "1.0.0"
+VERSION: Final = "1.0.1"
 
 CONF_LIMIT: Final = "limit"
 CONF_INTERNET: Final = "internet"
