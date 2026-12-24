@@ -1,0 +1,16 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "modem": { "default": "mdi:sim-outline", "state": { "off": "mdi:sim-off-outline" } },
+      "internet_down": { "default": "mdi:web", "state": { "on": "mdi:web-off" } }
+    },
+    "notify": {
+      "everyone": { "default": "mdi:message-text-outline" },
+      "backup": { "default": "mdi:message-alert-outline" }
+    },
+    "sensor": {
+      "network": { "default": "mdi:radio-tower" },
+      "sent": { "default": "mdi:message-arrow-right-outline" }
+    }
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "title": "SMS",
+  "config": {
+    "step": {
+      "user": {
+        "title": "De modem",
+        "description": "Een 4G-modem of usb-stick met simkaart, die AT-opdrachten aanneemt.",
+        "data": {
+          "device": "Poort",
+          "pin": "Pincode van de simkaart"
+        },
+        "data_description": {
+          "device": "Kies de poort van de modem of typ er een: {example}, of {network} voor een poort op het netwerk. Een modem heeft er vaak meerdere: probeer ze een voor een.",
+          "pin": "Alleen als de simkaart erom vraagt. Hij wordt één keer geprobeerd."
+        }
+      },
+      "reconfigure": {
+        "title": "Een andere poort",
+        "description": "Een 4G-modem of usb-stick met simkaart, die AT-opdrachten aanneemt.",
+        "data": {
+          "device": "Poort",
+          "pin": "Pincode van de simkaart"
+        },
+        "data_description": {
+          "device": "Kies de poort van de modem of typ er een: {example}, of {network} voor een poort op het netwerk. Een modem heeft er vaak meerdere: probeer ze een voor een.",
+          "pin": "Alleen als de simkaart erom vraagt. Hij wordt één keer geprobeerd."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Op deze poort antwoordt geen modem.",
+      "invalid_pin": "Een pincode heeft 4 tot 8 cijfers.",
+      "pin_needed": "De simkaart vraagt om de pincode.",
+      "pin_refused": "De simkaart weigert deze pincode. Na drie fouten blokkeert ze."
+    },
+    "abort": {
+      "already_configured": "Deze modem is al ingesteld.",
+      "reconfigure_successful": "De poort is gewijzigd."
+    }
+  },
+  "config_subentries": {
+    "contact": {
+      "initiate_flow": {
+        "user": "Contact toevoegen",
+        "reconfigure": "Contact wijzigen"
+      },
+      "entry_type": "Contact",
+      "step": {
+        "user": {
+          "title": "Een contact",
+          "data": {
+            "name": "Naam",
+            "number": "Nummer",
+            "alerts": "Krijgt de waarschuwingen",
+            "commands": "Mag opdrachten sturen"
+          },
+          "data_description": {
+            "number": "Met het land: +31…",
+            "commands": "Het huis gehoorzaamt dit nummer."
+          }
+        },
+        "reconfigure": {
+          "title": "Een contact",
+          "data": {
+            "name": "Naam",
+            "number": "Nummer",
+            "alerts": "Krijgt de waarschuwingen",
+            "commands": "Mag opdrachten sturen"
+          },
+          "data_description": {
+            "number": "Met het land: +31…",
+            "commands": "Het huis gehoorzaamt dit nummer."
+          }
+        }
+      },
+      "error": {
+        "invalid_number": "Schrijf het nummer met het land, zoals +31…",
+        "already_configured": "Dit nummer is al een contact."
+      },
+      "abort": {
+        "reconfigure_successful": "Het contact is gewijzigd."
+      }
+    },
+    "command": {
+      "initiate_flow": {
+        "user": "Opdracht toevoegen",
+        "reconfigure": "Opdracht wijzigen"
+      },
+      "entry_type": "Opdracht",
+      "step": {
+        "user": {
+          "title": "Een opdracht",
+          "data": {
+            "name": "Naam",
+            "word": "Te sturen woord",
+            "action": "Wat het start",
+            "reply": "Antwoord",
+            "confirm": "Om bevestiging vragen"
+          },
+          "data_description": {
+            "word": "Een of meer woorden, hoofdletters en accenten tellen niet. Wat volgt krijgt het script als argument.",
+            "action": "Een script, scène of knop. Leeg voor alleen een antwoord.",
+            "reply": "Een tekst of sjabloon; argument en contact zijn erin te gebruiken. Leeg: gewoon ‘klaar’.",
+            "confirm": "Een code gaat naar het nummer en moet binnen 5 minuten terugkomen. Een afzender kan vervalst zijn: zet dit aan voor wat opent of uitschakelt."
+          }
+        },
+        "reconfigure": {
+          "title": "Een opdracht",
+          "data": {
+            "name": "Naam",
+            "word": "Te sturen woord",
+            "action": "Wat het start",
+            "reply": "Antwoord",
+            "confirm": "Om bevestiging vragen"
+          },
+          "data_description": {
+            "word": "Een of meer woorden, hoofdletters en accenten tellen niet. Wat volgt krijgt het script als argument.",
+            "action": "Een script, scène of knop. Leeg voor alleen een antwoord.",
+            "reply": "Een tekst of sjabloon; argument en contact zijn erin te gebruiken. Leeg: gewoon ‘klaar’.",
+            "confirm": "Een code gaat naar het nummer en moet binnen 5 minuten terugkomen. Een afzender kan vervalst zijn: zet dit aan voor wat opent of uitschakelt."
+          }
+        }
+      },
+      "error": {
+        "invalid_word": "Een woord heeft letters en hoogstens 40 tekens.",
+        "already_configured": "Een andere opdracht heeft dit woord.",
+        "nothing_to_do": "Geef iets om te starten, of een antwoord."
+      },
+      "abort": {
+        "reconfigure_successful": "De opdracht is gewijzigd."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SMS",
+        "data": {
+          "limit": "Berichten per maand, hoogstens",
+          "internet": "Internetsensor",
+          "users": "Ook tonen aan"
+        },
+        "data_description": {
+          "limit": "Een lang bericht telt voor meerdere. Daarboven wordt tot de volgende maand niets verstuurd.",
+          "internet": "Uit als het internet wegvalt. Voegt een meldweg toe die alleen dan spreekt.",
+          "users": "Deze gebruikers lezen en sturen de berichten in de kaart, naast de beheerders."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "modem": {
+        "name": "Modem"
+      },
+      "internet_down": {
+        "name": "Internet weg"
+      }
+    },
+    "notify": {
+      "everyone": {
+        "name": "Waarschuwingen"
+      },
+      "backup": {
+        "name": "Waarschuwingen zonder internet"
+      }
+    },
+    "sensor": {
+      "signal": {
+        "name": "Signaal"
+      },
+      "network": {
+        "name": "Netwerk",
+        "state": {
+          "2g": "2G",
+          "3g": "3G",
+          "4g": "4G",
+          "5g": "5G"
+        }
+      },
+      "sent": {
+        "name": "Deze maand verstuurd"
+      }
+    }
+  },
+  "issues": {
+    "pin": {
+      "title": "De simkaart vraagt om de pincode",
+      "description": "De modem kan geen berichten sturen. Geef de juiste pincode met Opnieuw configureren, op de pagina van de integratie. Hij wordt niet vanzelf opnieuw geprobeerd: drie fouten blokkeren de kaart."
+    }
+  },
+  "exceptions": {
+    "done": {
+      "message": "{name}: klaar."
+    },
+    "failed": {
+      "message": "{name}: het is niet gelukt."
+    },
+    "confirm": {
+      "message": "{name}? Antwoord {code} binnen 5 minuten."
+    },
+    "unknown_command": {
+      "message": "Niet begrepen. U kunt sturen: {words}"
+    },
+    "test": {
+      "message": "Test: berichten van thuis komen aan."
+    },
+    "empty": {
+      "message": "Het bericht is leeg."
+    },
+    "too_long": {
+      "message": "Het bericht is te lang."
+    },
+    "limit_reached": {
+      "message": "De limiet van {limit} berichten per maand is bereikt."
+    },
+    "not_sent": {
+      "message": "De modem kon het bericht niet sturen."
+    },
+    "no_contact": {
+      "message": "Geen contact krijgt de waarschuwingen."
+    }
+  }
+}

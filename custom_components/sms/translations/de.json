@@ -1,0 +1,224 @@
+{
+  "title": "SMS",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Das Modem",
+        "description": "Ein 4G-Modem oder USB-Stick mit SIM-Karte, das AT-Befehle annimmt.",
+        "data": {
+          "device": "Anschluss",
+          "pin": "PIN der SIM-Karte"
+        },
+        "data_description": {
+          "device": "Wählen Sie den Anschluss des Modems oder geben Sie einen ein: {example}, oder {network} für einen Anschluss im Netzwerk. Ein Modem hat oft mehrere: probieren Sie sie nacheinander.",
+          "pin": "Nur wenn die SIM-Karte eine verlangt. Sie wird einmal versucht."
+        }
+      },
+      "reconfigure": {
+        "title": "Anderer Anschluss",
+        "description": "Ein 4G-Modem oder USB-Stick mit SIM-Karte, das AT-Befehle annimmt.",
+        "data": {
+          "device": "Anschluss",
+          "pin": "PIN der SIM-Karte"
+        },
+        "data_description": {
+          "device": "Wählen Sie den Anschluss des Modems oder geben Sie einen ein: {example}, oder {network} für einen Anschluss im Netzwerk. Ein Modem hat oft mehrere: probieren Sie sie nacheinander.",
+          "pin": "Nur wenn die SIM-Karte eine verlangt. Sie wird einmal versucht."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "An diesem Anschluss antwortet kein Modem.",
+      "invalid_pin": "Eine PIN hat 4 bis 8 Ziffern.",
+      "pin_needed": "Die SIM-Karte verlangt ihre PIN.",
+      "pin_refused": "Die SIM-Karte lehnt diese PIN ab. Nach drei Fehlern sperrt sie sich."
+    },
+    "abort": {
+      "already_configured": "Dieses Modem ist bereits eingerichtet.",
+      "reconfigure_successful": "Der Anschluss wurde geändert."
+    }
+  },
+  "config_subentries": {
+    "contact": {
+      "initiate_flow": {
+        "user": "Kontakt hinzufügen",
+        "reconfigure": "Kontakt ändern"
+      },
+      "entry_type": "Kontakt",
+      "step": {
+        "user": {
+          "title": "Ein Kontakt",
+          "data": {
+            "name": "Name",
+            "number": "Nummer",
+            "alerts": "Erhält die Warnungen",
+            "commands": "Darf Befehle senden"
+          },
+          "data_description": {
+            "number": "Mit Landesvorwahl: +49…",
+            "commands": "Das Haus gehorcht dieser Nummer."
+          }
+        },
+        "reconfigure": {
+          "title": "Ein Kontakt",
+          "data": {
+            "name": "Name",
+            "number": "Nummer",
+            "alerts": "Erhält die Warnungen",
+            "commands": "Darf Befehle senden"
+          },
+          "data_description": {
+            "number": "Mit Landesvorwahl: +49…",
+            "commands": "Das Haus gehorcht dieser Nummer."
+          }
+        }
+      },
+      "error": {
+        "invalid_number": "Schreiben Sie die Nummer mit Landesvorwahl, etwa +49…",
+        "already_configured": "Diese Nummer ist bereits ein Kontakt."
+      },
+      "abort": {
+        "reconfigure_successful": "Der Kontakt wurde geändert."
+      }
+    },
+    "command": {
+      "initiate_flow": {
+        "user": "Befehl hinzufügen",
+        "reconfigure": "Befehl ändern"
+      },
+      "entry_type": "Befehl",
+      "step": {
+        "user": {
+          "title": "Ein Befehl",
+          "data": {
+            "name": "Name",
+            "word": "Zu sendendes Wort",
+            "action": "Was er startet",
+            "reply": "Antwort",
+            "confirm": "Bestätigung verlangen"
+          },
+          "data_description": {
+            "word": "Ein oder mehrere Wörter, Groß- und Kleinschreibung und Akzente egal. Was folgt, erhält das Skript als argument.",
+            "action": "Ein Skript, eine Szene oder eine Taste. Leer für eine reine Antwort.",
+            "reply": "Ein Text oder eine Vorlage; argument und contact sind darin nutzbar. Leer: ein einfaches „erledigt“.",
+            "confirm": "Ein Code geht an die Nummer und muss innerhalb von 5 Minuten zurückkommen. Ein Absender kann gefälscht sein: einschalten für alles, was öffnet oder entschärft."
+          }
+        },
+        "reconfigure": {
+          "title": "Ein Befehl",
+          "data": {
+            "name": "Name",
+            "word": "Zu sendendes Wort",
+            "action": "Was er startet",
+            "reply": "Antwort",
+            "confirm": "Bestätigung verlangen"
+          },
+          "data_description": {
+            "word": "Ein oder mehrere Wörter, Groß- und Kleinschreibung und Akzente egal. Was folgt, erhält das Skript als argument.",
+            "action": "Ein Skript, eine Szene oder eine Taste. Leer für eine reine Antwort.",
+            "reply": "Ein Text oder eine Vorlage; argument und contact sind darin nutzbar. Leer: ein einfaches „erledigt“.",
+            "confirm": "Ein Code geht an die Nummer und muss innerhalb von 5 Minuten zurückkommen. Ein Absender kann gefälscht sein: einschalten für alles, was öffnet oder entschärft."
+          }
+        }
+      },
+      "error": {
+        "invalid_word": "Ein Wort hat Buchstaben und höchstens 40 Zeichen.",
+        "already_configured": "Ein anderer Befehl hat dieses Wort.",
+        "nothing_to_do": "Geben Sie ihm etwas zu starten oder eine Antwort."
+      },
+      "abort": {
+        "reconfigure_successful": "Der Befehl wurde geändert."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SMS",
+        "data": {
+          "limit": "Nachrichten pro Monat, höchstens",
+          "internet": "Internet-Sensor",
+          "users": "Auch zeigen für"
+        },
+        "data_description": {
+          "limit": "Eine lange Nachricht zählt mehrfach. Darüber hinaus wird bis zum nächsten Monat nichts gesendet.",
+          "internet": "Aus, wenn das Internet ausfällt. Er fügt einen Benachrichtigungsweg hinzu, der nur dann spricht.",
+          "users": "Diese Benutzer lesen und senden die Nachrichten in der Karte, neben den Administratoren."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "modem": {
+        "name": "Modem"
+      },
+      "internet_down": {
+        "name": "Internet ausgefallen"
+      }
+    },
+    "notify": {
+      "everyone": {
+        "name": "Warnungen"
+      },
+      "backup": {
+        "name": "Warnungen ohne Internet"
+      }
+    },
+    "sensor": {
+      "signal": {
+        "name": "Signal"
+      },
+      "network": {
+        "name": "Netz",
+        "state": {
+          "2g": "2G",
+          "3g": "3G",
+          "4g": "4G",
+          "5g": "5G"
+        }
+      },
+      "sent": {
+        "name": "Diesen Monat gesendet"
+      }
+    }
+  },
+  "issues": {
+    "pin": {
+      "title": "Die SIM-Karte verlangt ihre PIN",
+      "description": "Das Modem kann keine Nachrichten senden. Geben Sie die richtige PIN mit Neu konfigurieren auf der Seite der Integration ein. Sie wird nicht von selbst erneut versucht: drei Fehler sperren die Karte."
+    }
+  },
+  "exceptions": {
+    "done": {
+      "message": "{name}: erledigt."
+    },
+    "failed": {
+      "message": "{name}: es hat nicht geklappt."
+    },
+    "confirm": {
+      "message": "{name}? Antworten Sie {code} innerhalb von 5 Minuten."
+    },
+    "unknown_command": {
+      "message": "Nicht verstanden. Sie können senden: {words}"
+    },
+    "test": {
+      "message": "Test: Nachrichten von zu Hause kommen an."
+    },
+    "empty": {
+      "message": "Die Nachricht ist leer."
+    },
+    "too_long": {
+      "message": "Die Nachricht ist zu lang."
+    },
+    "limit_reached": {
+      "message": "Die Grenze von {limit} Nachrichten pro Monat ist erreicht."
+    },
+    "not_sent": {
+      "message": "Das Modem konnte die Nachricht nicht senden."
+    },
+    "no_contact": {
+      "message": "Kein Kontakt erhält die Warnungen."
+    }
+  }
+}

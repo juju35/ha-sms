@@ -1,0 +1,224 @@
+{
+  "title": "SMS",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Modemul",
+        "description": "Un modem 4G sau un stick USB cu cartelă SIM, care acceptă comenzi AT.",
+        "data": {
+          "device": "Port",
+          "pin": "PIN-ul cartelei SIM"
+        },
+        "data_description": {
+          "device": "Alegeți portul modemului sau scrieți-l: {example}, sau {network} pentru un port din rețea. Un modem are adesea mai multe: încercați-le pe rând.",
+          "pin": "Numai dacă cartela SIM cere unul. Se încearcă o dată."
+        }
+      },
+      "reconfigure": {
+        "title": "Alt port",
+        "description": "Un modem 4G sau un stick USB cu cartelă SIM, care acceptă comenzi AT.",
+        "data": {
+          "device": "Port",
+          "pin": "PIN-ul cartelei SIM"
+        },
+        "data_description": {
+          "device": "Alegeți portul modemului sau scrieți-l: {example}, sau {network} pentru un port din rețea. Un modem are adesea mai multe: încercați-le pe rând.",
+          "pin": "Numai dacă cartela SIM cere unul. Se încearcă o dată."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Niciun modem nu răspunde pe acest port.",
+      "invalid_pin": "Un PIN are între 4 și 8 cifre.",
+      "pin_needed": "Cartela SIM își cere PIN-ul.",
+      "pin_refused": "Cartela SIM refuză acest PIN. După trei greșeli se blochează."
+    },
+    "abort": {
+      "already_configured": "Acest modem este deja configurat.",
+      "reconfigure_successful": "Portul a fost schimbat."
+    }
+  },
+  "config_subentries": {
+    "contact": {
+      "initiate_flow": {
+        "user": "Adaugă un contact",
+        "reconfigure": "Modifică contactul"
+      },
+      "entry_type": "Contact",
+      "step": {
+        "user": {
+          "title": "Un contact",
+          "data": {
+            "name": "Nume",
+            "number": "Număr",
+            "alerts": "Primește alertele",
+            "commands": "Poate trimite comenzi"
+          },
+          "data_description": {
+            "number": "Cu țara: +40…",
+            "commands": "Casa ascultă de acest număr."
+          }
+        },
+        "reconfigure": {
+          "title": "Un contact",
+          "data": {
+            "name": "Nume",
+            "number": "Număr",
+            "alerts": "Primește alertele",
+            "commands": "Poate trimite comenzi"
+          },
+          "data_description": {
+            "number": "Cu țara: +40…",
+            "commands": "Casa ascultă de acest număr."
+          }
+        }
+      },
+      "error": {
+        "invalid_number": "Scrieți numărul cu țara, precum +40…",
+        "already_configured": "Acest număr este deja un contact."
+      },
+      "abort": {
+        "reconfigure_successful": "Contactul a fost modificat."
+      }
+    },
+    "command": {
+      "initiate_flow": {
+        "user": "Adaugă o comandă",
+        "reconfigure": "Modifică comanda"
+      },
+      "entry_type": "Comandă",
+      "step": {
+        "user": {
+          "title": "O comandă",
+          "data": {
+            "name": "Nume",
+            "word": "Cuvânt de trimis",
+            "action": "Ce pornește",
+            "reply": "Răspuns",
+            "confirm": "Cere o confirmare"
+          },
+          "data_description": {
+            "word": "Unul sau mai multe cuvinte, fără majuscule și accente. Ce urmează este dat scriptului în argument.",
+            "action": "Un script, o scenă sau un buton. Gol pentru un simplu răspuns.",
+            "reply": "Un text sau un șablon; se pot folosi argument și contact. Gol: un simplu „gata”.",
+            "confirm": "Un cod este trimis la număr, de returnat în 5 minute. Un expeditor poate fi falsificat: activați pentru ce deschide sau dezarmează."
+          }
+        },
+        "reconfigure": {
+          "title": "O comandă",
+          "data": {
+            "name": "Nume",
+            "word": "Cuvânt de trimis",
+            "action": "Ce pornește",
+            "reply": "Răspuns",
+            "confirm": "Cere o confirmare"
+          },
+          "data_description": {
+            "word": "Unul sau mai multe cuvinte, fără majuscule și accente. Ce urmează este dat scriptului în argument.",
+            "action": "Un script, o scenă sau un buton. Gol pentru un simplu răspuns.",
+            "reply": "Un text sau un șablon; se pot folosi argument și contact. Gol: un simplu „gata”.",
+            "confirm": "Un cod este trimis la număr, de returnat în 5 minute. Un expeditor poate fi falsificat: activați pentru ce deschide sau dezarmează."
+          }
+        }
+      },
+      "error": {
+        "invalid_word": "Un cuvânt are litere și cel mult 40 de semne.",
+        "already_configured": "Altă comandă are acest cuvânt.",
+        "nothing_to_do": "Dați-i ceva de pornit, sau un răspuns."
+      },
+      "abort": {
+        "reconfigure_successful": "Comanda a fost modificată."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SMS",
+        "data": {
+          "limit": "Mesaje pe lună, cel mult",
+          "internet": "Senzor de internet",
+          "users": "Arată și pentru"
+        },
+        "data_description": {
+          "limit": "Un mesaj lung contează ca mai multe. Peste limită nu se trimite nimic până luna viitoare.",
+          "internet": "Oprit când internetul cade. Adaugă un mod de notificare care vorbește doar atunci.",
+          "users": "Acești utilizatori citesc și trimit mesajele din card, pe lângă administratori."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "modem": {
+        "name": "Modem"
+      },
+      "internet_down": {
+        "name": "Internet căzut"
+      }
+    },
+    "notify": {
+      "everyone": {
+        "name": "Alerte"
+      },
+      "backup": {
+        "name": "Alerte fără internet"
+      }
+    },
+    "sensor": {
+      "signal": {
+        "name": "Semnal"
+      },
+      "network": {
+        "name": "Rețea",
+        "state": {
+          "2g": "2G",
+          "3g": "3G",
+          "4g": "4G",
+          "5g": "5G"
+        }
+      },
+      "sent": {
+        "name": "Trimise luna aceasta"
+      }
+    }
+  },
+  "issues": {
+    "pin": {
+      "title": "Cartela SIM își cere PIN-ul",
+      "description": "Modemul nu poate trimite mesaje. Dați PIN-ul corect cu Reconfigurare, pe pagina integrării. Nu se reîncearcă singur: trei greșeli blochează cartela."
+    }
+  },
+  "exceptions": {
+    "done": {
+      "message": "{name}: gata."
+    },
+    "failed": {
+      "message": "{name}: nu a mers."
+    },
+    "confirm": {
+      "message": "{name}? Răspundeți {code} în 5 minute."
+    },
+    "unknown_command": {
+      "message": "Neînțeles. Puteți trimite: {words}"
+    },
+    "test": {
+      "message": "Test: mesajele de acasă ajung."
+    },
+    "empty": {
+      "message": "Mesajul este gol."
+    },
+    "too_long": {
+      "message": "Mesajul este prea lung."
+    },
+    "limit_reached": {
+      "message": "Limita de {limit} mesaje pe lună este atinsă."
+    },
+    "not_sent": {
+      "message": "Modemul nu a putut trimite mesajul."
+    },
+    "no_contact": {
+      "message": "Niciun contact nu primește alertele."
+    }
+  }
+}

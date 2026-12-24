@@ -1,0 +1,224 @@
+{
+  "title": "SMS",
+  "config": {
+    "step": {
+      "user": {
+        "title": "A modem",
+        "description": "4G-s modem vagy USB-stick SIM-kártyával, amely elfogadja az AT-parancsokat.",
+        "data": {
+          "device": "Port",
+          "pin": "A SIM-kártya PIN-kódja"
+        },
+        "data_description": {
+          "device": "Válassza ki a modem portját, vagy írja be: {example}, illetve {network} hálózati porthoz. Egy modemnek gyakran több is van: próbálja sorban.",
+          "pin": "Csak ha a SIM-kártya kéri. Egyszer próbáljuk."
+        }
+      },
+      "reconfigure": {
+        "title": "Másik port",
+        "description": "4G-s modem vagy USB-stick SIM-kártyával, amely elfogadja az AT-parancsokat.",
+        "data": {
+          "device": "Port",
+          "pin": "A SIM-kártya PIN-kódja"
+        },
+        "data_description": {
+          "device": "Válassza ki a modem portját, vagy írja be: {example}, illetve {network} hálózati porthoz. Egy modemnek gyakran több is van: próbálja sorban.",
+          "pin": "Csak ha a SIM-kártya kéri. Egyszer próbáljuk."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Ezen a porton nem válaszol modem.",
+      "invalid_pin": "A PIN 4–8 számjegy.",
+      "pin_needed": "A SIM-kártya kéri a PIN-kódját.",
+      "pin_refused": "A SIM-kártya elutasítja ezt a PIN-t. Három hiba után zárol."
+    },
+    "abort": {
+      "already_configured": "Ez a modem már be van állítva.",
+      "reconfigure_successful": "A port módosult."
+    }
+  },
+  "config_subentries": {
+    "contact": {
+      "initiate_flow": {
+        "user": "Névjegy hozzáadása",
+        "reconfigure": "Névjegy módosítása"
+      },
+      "entry_type": "Névjegy",
+      "step": {
+        "user": {
+          "title": "Egy névjegy",
+          "data": {
+            "name": "Név",
+            "number": "Szám",
+            "alerts": "Megkapja a riasztásokat",
+            "commands": "Küldhet parancsokat"
+          },
+          "data_description": {
+            "number": "Országgal: +36…",
+            "commands": "A ház engedelmeskedik ennek a számnak."
+          }
+        },
+        "reconfigure": {
+          "title": "Egy névjegy",
+          "data": {
+            "name": "Név",
+            "number": "Szám",
+            "alerts": "Megkapja a riasztásokat",
+            "commands": "Küldhet parancsokat"
+          },
+          "data_description": {
+            "number": "Országgal: +36…",
+            "commands": "A ház engedelmeskedik ennek a számnak."
+          }
+        }
+      },
+      "error": {
+        "invalid_number": "Írja a számot országgal, például +36…",
+        "already_configured": "Ez a szám már névjegy."
+      },
+      "abort": {
+        "reconfigure_successful": "A névjegy módosult."
+      }
+    },
+    "command": {
+      "initiate_flow": {
+        "user": "Parancs hozzáadása",
+        "reconfigure": "Parancs módosítása"
+      },
+      "entry_type": "Parancs",
+      "step": {
+        "user": {
+          "title": "Egy parancs",
+          "data": {
+            "name": "Név",
+            "word": "Küldendő szó",
+            "action": "Mit indít",
+            "reply": "Válasz",
+            "confirm": "Megerősítés kérése"
+          },
+          "data_description": {
+            "word": "Egy vagy több szó, a nagybetű és az ékezet nem számít. Ami utána jön, azt a szkript argument néven kapja.",
+            "action": "Szkript, jelenet vagy gomb. Üresen csak válasz.",
+            "reply": "Szöveg vagy sablon; használható benne az argument és a contact. Üresen: egyszerű „kész”.",
+            "confirm": "Kód megy a számra, 5 percen belül vissza kell küldeni. A feladó hamisítható: kapcsolja be mindenhez, ami nyit vagy hatástalanít."
+          }
+        },
+        "reconfigure": {
+          "title": "Egy parancs",
+          "data": {
+            "name": "Név",
+            "word": "Küldendő szó",
+            "action": "Mit indít",
+            "reply": "Válasz",
+            "confirm": "Megerősítés kérése"
+          },
+          "data_description": {
+            "word": "Egy vagy több szó, a nagybetű és az ékezet nem számít. Ami utána jön, azt a szkript argument néven kapja.",
+            "action": "Szkript, jelenet vagy gomb. Üresen csak válasz.",
+            "reply": "Szöveg vagy sablon; használható benne az argument és a contact. Üresen: egyszerű „kész”.",
+            "confirm": "Kód megy a számra, 5 percen belül vissza kell küldeni. A feladó hamisítható: kapcsolja be mindenhez, ami nyit vagy hatástalanít."
+          }
+        }
+      },
+      "error": {
+        "invalid_word": "Egy szóban van betű, és legfeljebb 40 jel.",
+        "already_configured": "Egy másik parancsé ez a szó.",
+        "nothing_to_do": "Adjon meg indítandót vagy választ."
+      },
+      "abort": {
+        "reconfigure_successful": "A parancs módosult."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SMS",
+        "data": {
+          "limit": "Üzenet havonta, legfeljebb",
+          "internet": "Internet-érzékelő",
+          "users": "Megjelenítés nekik is"
+        },
+        "data_description": {
+          "limit": "Egy hosszú üzenet többnek számít. Azon túl a következő hónapig semmi sem megy ki.",
+          "internet": "Kikapcsolt, ha nincs internet. Olyan értesítési módot ad, amely csak ekkor szól.",
+          "users": "Ezek a felhasználók olvassák és küldik az üzeneteket a kártyán, a rendszergazdákon kívül."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "modem": {
+        "name": "Modem"
+      },
+      "internet_down": {
+        "name": "Nincs internet"
+      }
+    },
+    "notify": {
+      "everyone": {
+        "name": "Riasztások"
+      },
+      "backup": {
+        "name": "Riasztások internet nélkül"
+      }
+    },
+    "sensor": {
+      "signal": {
+        "name": "Jel"
+      },
+      "network": {
+        "name": "Hálózat",
+        "state": {
+          "2g": "2G",
+          "3g": "3G",
+          "4g": "4G",
+          "5g": "5G"
+        }
+      },
+      "sent": {
+        "name": "Elküldve e hónapban"
+      }
+    }
+  },
+  "issues": {
+    "pin": {
+      "title": "A SIM-kártya kéri a PIN-kódját",
+      "description": "A modem nem tud üzenetet küldeni. Adja meg a helyes PIN-t az Újrakonfigurálás segítségével az integráció oldalán. Magától nem próbáljuk újra: három hiba zárolja a kártyát."
+    }
+  },
+  "exceptions": {
+    "done": {
+      "message": "{name}: kész."
+    },
+    "failed": {
+      "message": "{name}: nem sikerült."
+    },
+    "confirm": {
+      "message": "{name}? Válaszoljon 5 percen belül: {code}"
+    },
+    "unknown_command": {
+      "message": "Nem érthető. Küldhető: {words}"
+    },
+    "test": {
+      "message": "Teszt: az otthoni üzenetek megérkeznek."
+    },
+    "empty": {
+      "message": "Az üzenet üres."
+    },
+    "too_long": {
+      "message": "Az üzenet túl hosszú."
+    },
+    "limit_reached": {
+      "message": "Elérte a havi {limit} üzenetes korlátot."
+    },
+    "not_sent": {
+      "message": "A modem nem tudta elküldeni az üzenetet."
+    },
+    "no_contact": {
+      "message": "Egyetlen névjegy sem kap riasztást."
+    }
+  }
+}

@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+report/
+node_modules/
+# Assembled from src/<stem>/ by scripts/build-frontend.mjs
+custom_components/sms/frontend/sms-card.js
