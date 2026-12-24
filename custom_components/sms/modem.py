@@ -11,7 +11,7 @@ from contextlib import suppress
 from dataclasses import dataclass
 from typing import Any
 
-import serial
+import serialx
 
 from .pdu import Incoming, PduError, Report, decode
 
@@ -67,6 +67,7 @@ class Modem:
         self._lost = lost or (lambda: None)
         self._loop = asyncio.get_running_loop()
         self._port: Any = None
+        self._reader: threading.Thread | None = None
         self._lock = asyncio.Lock()
         self._answer: asyncio.Future[list[str]] | None = None
         self._prompt: asyncio.Future[None] | None = None
@@ -84,14 +85,17 @@ class Modem:
         """Open the port and set the modem up."""
 
         def connect() -> Any:
-            return serial.serial_for_url(self._url, baudrate=BAUDRATE, timeout=0.5, write_timeout=5)
+            port = serialx.serial_for_url(self._url, baudrate=BAUDRATE, read_timeout=0.5, write_timeout=5)
+            port.open()
+            return port
 
         try:
             port = await self._loop.run_in_executor(None, connect)
-        except (OSError, ValueError, serial.SerialException) as err:
+        except (OSError, ValueError, serialx.SerialException) as err:
             raise ModemError(f"the port cannot be opened ({type(err).__name__})") from None
         self._port = port
-        threading.Thread(target=self._read, args=(port,), name="sms modem", daemon=True).start()
+        self._reader = threading.Thread(target=self._read, args=(port,), name="sms modem", daemon=True)
+        self._reader.start()
         try:
             # A modem that just woke up may miss the first one, or still echo it.
             with suppress(ModemError):
@@ -130,7 +134,8 @@ class Modem:
         buffer = b""
         try:
             while self._port is port:
-                buffer += port.read(max(1, port.in_waiting or 1))
+                # What is there, without waiting for more.
+                buffer += port.read(MAX_LINE) or b""
                 *lines, buffer = re.split(rb"[\r\n]+", buffer)
                 for line in lines:
                     if text := line.decode("ascii", "replace").strip():
@@ -139,7 +144,7 @@ class Modem:
                     buffer = b""
                     self._loop.call_soon_threadsafe(self._feed, ">")
                 buffer = buffer[-MAX_LINE:]
-        except (OSError, serial.SerialException, TypeError, AttributeError, ValueError):
+        except (OSError, serialx.SerialException, AssertionError, TypeError, AttributeError, ValueError):
             pass
         except RuntimeError:
             # The loop is closed: Home Assistant stops.
@@ -197,7 +202,7 @@ class Modem:
             raise ModemError("the port is closed")
         try:
             await self._loop.run_in_executor(None, port.write, data)
-        except (OSError, serial.SerialException) as err:
+        except (OSError, serialx.SerialException, AssertionError) as err:
             raise ModemError(f"the port cannot be written to ({type(err).__name__})") from None
 
     async def _async_ask(self, command: str, data: str | None, timeout: float) -> list[str]:
@@ -278,6 +283,15 @@ class Modem:
     async def async_close(self) -> None:
         """Close the port."""
         port, self._port = self._port, None
-        if port is not None:
-            with suppress(OSError, serial.SerialException):
-                await self._loop.run_in_executor(None, port.close)
+        reader, self._reader = self._reader, None
+        if port is None:
+            return
+
+        def close() -> None:
+            # The reader stops by itself at its next timeout: the port is not closed under it.
+            if reader is not None:
+                reader.join(2)
+            port.close()
+
+        with suppress(OSError, serialx.SerialException):
+            await self._loop.run_in_executor(None, close)

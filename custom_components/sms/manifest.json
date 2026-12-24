@@ -9,7 +9,6 @@
   "integration_type": "hub",
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/juju35/ha-sms/issues",
-  "loggers": ["serial"],
-  "requirements": ["pyserial==3.5"],
+  "requirements": ["serialx>=1.11.0"],
   "version": "1.0.0"
 }

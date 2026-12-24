@@ -81,6 +81,18 @@ async def test_only_allowed_numbers_are_obeyed(hass: HomeAssistant, modem, ran) 
     assert sam["kind"] == "text"
 
 
+async def test_a_contact_that_was_removed_is_no_longer_obeyed(hass: HomeAssistant, modem, ran) -> None:
+    entry = entry_of(modem.url, [WATER])
+    hub = await setup(hass, entry)
+    hass.config_entries.async_remove_subentry(entry, "alex")
+    await hass.async_block_till_done()
+    await until(lambda: entry.state is ConfigEntryState.LOADED and entry.runtime_data is not hub)
+    modem.receive(deliver(ALEX, "WATER OPEN"))
+    await until(lambda: entry.runtime_data.messages)
+    await hass.async_block_till_done()
+    assert (ran, modem.sent) == ([], [])
+
+
 async def test_a_confirmation_code_goes_to_the_owner(hass: HomeAssistant, modem, ran) -> None:
     alarm = command("alarm", "Disarm", "DISARM", confirm=True, action="script.water")
     hub = await setup(hass, entry_of(modem.url, [alarm]))

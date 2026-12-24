@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from homeassistant.components.notify import DOMAIN as NOTIFY_DOMAIN
 from homeassistant.components.notify import NotifyEntity
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .entity import SmsEntity
@@ -15,11 +17,18 @@ async def async_setup_entry(
 ) -> None:
     """Add the entities."""
     hub = entry.runtime_data
-    async_add_entities([SmsNotify(hub, "everyone")])
+    found: list[SmsEntity] = [SmsNotify(hub, "everyone")]
     if hub.internet_entity:
-        async_add_entities([SmsBackup(hub, "backup")])
-    for contact in hub.contacts:
-        async_add_entities([SmsContact(hub, contact)], config_subentry_id=contact.id)
+        found.append(SmsBackup(hub, "backup"))
+    # Not tied to the subentry of the contact: they all belong to the device of the modem, which can only have one.
+    found.extend(SmsContact(hub, contact) for contact in hub.contacts)
+    # So the entity of a contact that was removed is removed here.
+    registry = er.async_get(hass)
+    wanted = {entity.unique_id for entity in found}
+    for known in er.async_entries_for_config_entry(registry, entry.entry_id):
+        if known.domain == NOTIFY_DOMAIN and known.unique_id not in wanted:
+            registry.async_remove(known.entity_id)
+    async_add_entities(found)
 
 
 def _text(message: str, title: str | None) -> str:

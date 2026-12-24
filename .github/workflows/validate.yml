@@ -114,7 +114,7 @@ jobs:
       # 0.13.232 pins homeassistant==2025.8.0, the minimum in hacs.json. Its cleanup check predates
       # the shutdown thread of pycares 4.9+, which it would report as a leaked thread.
       - name: Install dependencies
-        run: pip install pytest-homeassistant-custom-component==0.13.269 "pycares<5"
+        run: pip install pytest-homeassistant-custom-component==0.13.269 "pycares<5" "serialx>=1.11.0"
 
       - name: Run tests
         run: pytest

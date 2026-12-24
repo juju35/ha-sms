@@ -16,7 +16,6 @@ from homeassistant.config_entries import (
     ConfigFlowResult,
     ConfigSubentryFlow,
     OptionsFlow,
-    OptionsFlowWithReload,
     SubentryFlowResult,
 )
 from homeassistant.const import CONF_DEVICE, CONF_NAME, CONF_PIN
@@ -173,7 +172,7 @@ class SmsConfigFlow(ConfigFlow, domain=DOMAIN):
         return await self._async_form("reconfigure", shown, errors)
 
 
-class SmsOptionsFlow(OptionsFlowWithReload):
+class SmsOptionsFlow(OptionsFlow):
     """The limit, the Internet, the users."""
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
@@ -213,7 +212,6 @@ class _Flow(ConfigSubentryFlow):
             errors = self._check(user_input, others)
             if not errors:
                 title = user_input[CONF_NAME]
-                self.hass.config_entries.async_schedule_reload(entry.entry_id)
                 if subentry is None:
                     return self.async_create_entry(title=title, data=user_input)
                 return self.async_update_and_abort(entry, subentry, title=title, data=user_input)

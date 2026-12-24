@@ -4,6 +4,7 @@ import pytest
 from homeassistant.config_entries import SOURCE_USER
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers import entity_registry as er
 
 from custom_components.sms.const import DOMAIN
 
@@ -58,6 +59,12 @@ async def test_a_contact_is_added(hass: HomeAssistant, modem, typed: str, number
     assert any(s.data["number"] == number for s in entry.subentries.values())
     # Loaded again: the contact has its entity.
     await until(lambda: hass.states.get("notify.sms_kim") is not None)
+    # Removed: so is its entity.
+    kim = next(s.subentry_id for s in entry.subentries.values() if s.data["number"] == number)
+    hass.config_entries.async_remove_subentry(entry, kim)
+    await hass.async_block_till_done()
+    await until(lambda: er.async_get(hass).async_get("notify.sms_kim") is None)
+    assert hass.states.get("notify.sms_alerts") is not None
 
 
 async def test_wrong_contacts_and_commands(hass: HomeAssistant, modem) -> None:

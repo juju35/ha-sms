@@ -102,7 +102,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: SmsConfigEntry) -> bool:
     entry.async_on_unload(hub.async_add_listener(changed))
     # The entry only counts as loaded after this function: the cards are told right after it.
     entry.async_on_state_change(changed)
+    entry.async_on_unload(entry.add_update_listener(_async_changed))
     return True
+
+
+async def _async_changed(hass: HomeAssistant, entry: SmsConfigEntry) -> None:
+    """Load again with the new options, contacts and commands: a contact that was removed is no longer obeyed."""
+    await hass.config_entries.async_reload(entry.entry_id)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: SmsConfigEntry) -> bool:

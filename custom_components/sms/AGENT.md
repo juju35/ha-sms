@@ -31,6 +31,11 @@ custom_components/sms/
 - Modems differ: `AT+CNMI` is tried from the best way to the least, and what was not announced is read every minute.
 - What a script raises is told by its type only: its text may hold anything.
 - The texts sent by SMS are the `exceptions` of the translations, in the language of Home Assistant.
+- A change of the options, the contacts or the commands loads the entry again (`_async_changed`): a contact that was
+  removed must not be obeyed one more time.
+- The entities of the contacts are not tied to their subentry: a device can only belong to one.
+- `serialx`, not `pyserial`: the library Home Assistant uses. It writes what goes through the port in its debug log,
+  so it stays out of the `loggers` of the manifest.
 - Tests speak to `tests/common.py::FakeModem`, over `socket://`: no hardware needed.
 
 ## Release
