@@ -23,6 +23,7 @@ CONF_COMMANDS: Final = "commands"
 SUBENTRY_COMMAND: Final = "command"
 CONF_WORD: Final = "word"
 CONF_ACTION: Final = "action"
+CONF_PIN_REFUSED: Final = "pin_refused"
 CONF_REPLY: Final = "reply"
 CONF_CONFIRM: Final = "confirm"
 

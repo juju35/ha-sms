@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from datetime import timedelta
+from unittest.mock import patch
 
 import pytest
 from homeassistant.config_entries import ConfigEntryState
@@ -104,22 +105,28 @@ async def test_a_confirmation_code_goes_to_the_owner(hass: HomeAssistant, modem,
     modem.receive(deliver(ALEX, "0000"))
     await until(lambda: len(modem.sent) == 2)
     assert "DISARM" in modem.sent[1][1]
-    assert not ran
+    # It cancels the command: the right one comes too late.
     modem.receive(deliver(ALEX, code))
     await until(lambda: len(modem.sent) == 3)
+    assert not ran
+    modem.receive(deliver(ALEX, "DISARM"))
+    await until(lambda: len(modem.sent) == 4)
+    code = modem.sent[3][1].split("Reply ")[1][:4]
+    modem.receive(deliver(ALEX, code))
+    await until(lambda: len(modem.sent) == 5)
     assert len(ran) == 1
-    assert modem.sent[2][1] == "Disarm: done."
+    assert modem.sent[4][1] == "Disarm: done."
     # Used once.
     modem.receive(deliver(ALEX, code))
-    await until(lambda: len(modem.sent) == 4)
+    await until(lambda: len(modem.sent) == 6)
     assert len(ran) == 1
     # Too late.
     modem.receive(deliver(ALEX, "DISARM"))
-    await until(lambda: len(modem.sent) == 5)
+    await until(lambda: len(modem.sent) == 7)
     code, until_, *asked = hub._waiting["alex"]
     hub._waiting["alex"] = (code, until_ - timedelta(minutes=6), *asked)
     modem.receive(deliver(ALEX, code))
-    await until(lambda: len(modem.sent) == 6)
+    await until(lambda: len(modem.sent) == 8)
     assert len(ran) == 1
     assert hub.data.connected
 
@@ -258,7 +265,41 @@ async def test_a_wrong_pin_is_tried_once(hass: HomeAssistant, modem) -> None:
     hass.config_entries.async_update_entry(entry, data={"device": modem.url, "pin": "0000"})
     await hass.config_entries.async_setup(entry.entry_id)
     assert entry.state is ConfigEntryState.SETUP_ERROR
-    assert sum(a.startswith('AT+CPIN="') for a in modem.asked) == 1
+    tried = lambda: sum(a.startswith('AT+CPIN="') for a in modem.asked)  # noqa: E731
+    assert tried() == 1
+    # Neither after a reload, nor when another wrong one is typed: that one alone is tried.
+    await hass.config_entries.async_reload(entry.entry_id)
+    assert (entry.state, tried()) == (ConfigEntryState.SETUP_ERROR, 1)
+    flow = await entry.start_reconfigure_flow(hass)
+    flow = await hass.config_entries.flow.async_configure(flow["flow_id"], {"device": modem.url, "pin": "1111"})
+    assert (flow["errors"], tried()) == ({"pin": "pin_refused"}, 2)
+    flow = await hass.config_entries.flow.async_configure(flow["flow_id"], {"device": modem.url, "pin": "1234"})
+    await hass.async_block_till_done()
+    assert flow["reason"] == "reconfigure_successful"
+    assert entry.state is ConfigEntryState.LOADED
+    assert entry.data == {"device": modem.url, "pin": "1234"}
+
+
+async def test_a_card_without_pin_opens_after_a_refusal(hass: HomeAssistant, modem) -> None:
+    entry = entry_of(modem.url)
+    entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(entry, data={"device": modem.url, "pin": "0000", "pin_refused": True})
+    assert await hass.config_entries.async_setup(entry.entry_id)
+
+
+async def test_the_test_goes_to_everyone(hass: HomeAssistant, modem) -> None:
+    hub = await setup(hass, entry_of(modem.url))
+    send, asked = hub.async_send, []
+
+    async def first_fails(contact, text, kind):
+        asked.append(contact.id)
+        if contact.id == "alex":
+            raise HomeAssistantError(translation_domain="sms", translation_key="not_sent")
+        return await send(contact, text, kind)
+
+    with patch.object(hub, "async_send", first_fails), pytest.raises(HomeAssistantError):
+        await hub.async_test()
+    assert asked == ["alex", "sam"]
 
 
 async def test_the_card(hass: HomeAssistant, modem, hass_ws_client, hass_read_only_access_token) -> None:
@@ -282,6 +323,11 @@ async def test_the_card(hass: HomeAssistant, modem, hass_ws_client, hass_read_on
     assert modem.sent == [(ALEX, "Hi")]
     assert (await ask(client, "send", contact=STRANGER, text="Hi"))["error"]["code"] == "not_found"
     assert (await ask(client, "test"))["success"]
+    # An error is in the language of Home Assistant.
+    hub = hass.config_entries.async_get_entry("modem").runtime_data
+    hub._texts = {"component.sms.exceptions.limit_reached.message": "Limite : {limit}"}
+    hub.limit = 0
+    assert (await ask(client, "send", contact="alex", text="Hi"))["error"]["message"] == "Limite : 0"
     # Another user sees nothing, and may do nothing.
     other = await hass_ws_client(hass, hass_read_only_access_token)
     await other.send_json_auto_id({"type": "sms/subscribe"})

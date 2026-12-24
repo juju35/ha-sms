@@ -69,7 +69,7 @@ This is a **standalone integration** (it talks to the modem itself, with its own
 - Only the contacts allowed are obeyed; an unknown number never gets an answer. The card can only write to a contact.
 - No number, name, word, text or port in the sensors, the log, the errors or the diagnostics; the card gets the last four digits. Tests check them.
 - Every WebSocket command checks the user (`hub.open_to`): administrators, plus the users of the options. Refused and unknown modems answer the same.
-- A PIN is tried once, and never again by itself: three wrong ones lock the SIM card.
+- A PIN is tried once, and never again by itself, not even after a restart (`pin_refused` in the entry, dropped by Reconfigure): three wrong ones lock the SIM card.
 - Tests and mock data use numbers reserved for fiction (`+33 6 39 98 …`).
 - The architecture and the detailed rules are in `custom_components/sms/AGENT.md`.
 

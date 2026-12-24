@@ -51,7 +51,7 @@ export const PILL_STYLE = `
 // a 10 px ground edge to edge. The scene is anchored to the right edge: a narrower card shows less of it.
 export const BANNER_STYLE = `
   .banner { position: relative; height: 90px; overflow: hidden; --strip-h: 10px; --scene-w: 260px; --shift: 0px; --fade: 2px;
-            --sky-text: #10273b; --sky-muted: #33495c; }
+            --sky-text: #10273b; --sky-muted: #24384a; }
   .banner.night { --sky-text: #ffffff; --sky-muted: #d5dde6; }
   .banner .scene-box { position: absolute; right: 0; top: 0; height: 80px; width: var(--scene-w); overflow: hidden;
                        -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade, 0px)); mask-image: linear-gradient(90deg, transparent, #000 var(--fade, 0px)); }

@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+
+- A PIN the SIM card refused is not tried again after a restart or a reload, nor when **Reconfigure** fails: three wrong ones lock the card
+- **Reconfigure** works while the integration waits for the right PIN
+- Card: a message being written is no longer sent to someone else when a new message comes in, or when another person is picked
+- A wrong confirmation code cancels the command that waited for it
+- The test goes to every contact, even when one of them cannot be reached
+- Card: the errors are in the language of Home Assistant, and the header is easier to read over the hills
+
+### Performance
+
+- The cards are told only when something they show changed
+
 ## 1.0.0 - 2026-12-24
 
 ### Features
