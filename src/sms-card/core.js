@@ -7,7 +7,7 @@
  * integration, which only gives them to the users allowed to see them.
  */
 
-export const SMS_CARD_VERSION = '1.0.1';
+export const SMS_CARD_VERSION = '1.0.2';
 
 // mdi icon paths: the cards draw their icons themselves.
 export const ICONS = {
