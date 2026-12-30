@@ -79,6 +79,13 @@ jobs:
         run: |
           node scripts/split-frontend.mjs
 
+      # The sources, tests and screenshots keep the readable files: only the release ships them minified.
+      - name: Minify the frontend
+        if: steps.version.outputs.exists == 'false'
+        run: |
+          npm install --no-save --no-package-lock esbuild@0.28.2
+          node scripts/minify.mjs custom_components/sms
+
       - name: Build zip and notes
         if: steps.version.outputs.exists == 'false'
         run: |
