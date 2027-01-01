@@ -179,6 +179,7 @@ illustration_theme: auto
 | `show_subtitle` | boolean | `true` | Both: the line under the title |
 | `show_commands` | boolean | `true` | Both: the *Commands* tab |
 | `illustration` | boolean | `true` | Both: the illustrated header |
+| `animations` | boolean | `true` | Both: the animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | string | `auto` | Both: `auto` (Home Assistant's theme), `day` or `night` |
 | `zoom` | boolean | `true` | Mini card: the detail button |
 | `language` | string | Home Assistant's | Both: force a language of the card |
