@@ -7,6 +7,7 @@ export default {
   ed_title: "Titel",
   show_title: "Vis titel",
   show_subtitle: "Vis undertitel",
+  animations: "Animationer",
   illustration: "Illustration",
   illustration_theme: "Illustrationstema",
   theme_auto: "Automatisk (følger temaet)",
