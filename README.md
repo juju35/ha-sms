@@ -264,6 +264,22 @@ Unfolded with its detail button (top right; click it again or anywhere outside t
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-sms/main/screenshots/mini-card-zoom.png" alt="mini card unfolded" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-sms/main/screenshots/mini-card-zoom-dark.png" alt="mini card unfolded, dark theme" width="400"> |
 
+## How it works
+
+- **The modem** takes AT commands through its serial port, one at a time. It announces the messages that come in; one that does not is read every minute.
+- **A message is deleted from the modem before it is obeyed**: it never runs a command twice.
+- **The confirmation code** goes to the number of the contact, never to the sender of the message, which can be forged.
+- **The monthly limit** counts each part of a long message.
+
+To debug:
+
+```yaml
+logger:
+  default: warning
+  logs:
+    custom_components.sms: debug
+```
+
 ## Development
 
 The cards' source is split into ES modules under `src/sms-card/` (entry `src/sms-card/index.js`). `npm run build` assembles them into `custom_components/sms/frontend/sms-card.js`, which is not committed: build it before the tests, the screenshots and the release (modules share one scope once assembled, so top-level names stay unique; a new module must be listed in `index.js`).
