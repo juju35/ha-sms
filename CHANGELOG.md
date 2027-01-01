@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.0.3 - 2027-01-01
+
+### Fixes
+- **Integration icon**: a message with a SIM card badge, in the common style of the integrations.
 
 ### Performance
 - The JavaScript files of the release are minified: they are about a quarter smaller, so dashboards download and read them faster. Nothing else changes.
