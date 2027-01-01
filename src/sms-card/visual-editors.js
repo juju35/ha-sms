@@ -5,7 +5,7 @@ import { lang, t } from "./helpers.js";
 import { store } from "./store.js";
 
 // Options on by default (left out of the YAML while on).
-export const ON_BY_DEFAULT = ["show_title", "show_subtitle", "show_commands", "illustration", "zoom"];
+export const ON_BY_DEFAULT = ["show_title", "show_subtitle", "show_commands", "illustration", "animations", "zoom"];
 export const DEFAULTS = { illustration_theme: "auto" };
 // The options whose name is said with a text of the card.
 const LABELS = { title: "ed_title", show_commands: "tab_commands" };
@@ -33,7 +33,7 @@ export class SmsCardEditor extends HTMLElement {
 
   _schema() {
     const tr = (k) => t(this._hass, this._config, k);
-    const toggles = ["show_title", "show_subtitle", "show_commands", "illustration"];
+    const toggles = ["show_title", "show_subtitle", "show_commands", "illustration", "animations"];
     if (this.constructor.mini) toggles.push("zoom");
     const modems = (store.modems ?? []).map(({ id, title }) => ({ value: id, label: title }));
     return [
